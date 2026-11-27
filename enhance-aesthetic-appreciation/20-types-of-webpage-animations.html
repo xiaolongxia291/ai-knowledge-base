@@ -1,0 +1,1471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="20 种网页动效的 16:9 横屏演示文稿，每页含现场 Demo、实现技术与核心源码。">
+<title>网页动效 PPT · Motion Field Guide</title>
+<style>
+:root{--paper:#f4f2eb;--paper2:#ebe9df;--ink:#20231d;--muted:#72776c;--line:#d9d7cb;--white:#fffef9;--lime:#bddd69;--lime-dark:#6d8c35;--orange:#e47d57;--blue:#b8cbea;--dark:#20251f;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,"SF Pro Display","Segoe UI","Microsoft YaHei",system-ui,sans-serif;--radius:18px}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#e9e7df;color:var(--ink);font:14px/1.55 var(--sans)}
+button{font:inherit;color:inherit}
+.deck-wrap{width:100vw;height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 10% 15%,#fffdf5 0,transparent 36%),#e9e7df}
+.deck{width:min(100vw,177.7778vh);height:min(100vh,56.25vw);aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--paper);box-shadow:0 22px 90px rgba(30,35,25,.14);container-type:inline-size}
+.page{position:absolute;inset:0;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:3.0% 3.3% 1.6%;background:var(--paper);overflow:hidden}
+.page.active{display:grid;animation:pageIn .28s ease-out both}
+@keyframes pageIn{from{opacity:.65;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.topline{position:absolute;left:3.3%;right:3.3%;top:2.1%;display:flex;justify-content:space-between;align-items:center;color:#7a7e72;font:clamp(8px,.65cqw,11px) var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;color:#444a3d}
+.brand-mark{width:19px;height:19px;border-radius:6px;background:var(--lime);display:grid;place-items:center;color:#26301c;font-size:12px}
+.top-status{display:flex;align-items:center;gap:8px}
+.top-status i{width:6px;height:6px;border-radius:50%;background:#8aac45;box-shadow:0 0 0 4px #8aac4520}
+.cover-page{padding-top:7%;grid-template-rows:1fr auto}
+.cover-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:5%;align-items:center;min-height:0}
+.cover-kicker,.page-eyebrow{font:clamp(8px,.72cqw,12px) var(--mono);letter-spacing:.18em;color:#71814c;text-transform:uppercase}
+.cover-kicker:before{content:"";display:inline-block;width:28px;height:1px;background:var(--orange);vertical-align:middle;margin-right:10px}
+.cover-title{font-size:clamp(42px,5.9cqw,92px);line-height:.96;letter-spacing:-.085em;margin:20px 0 22px;font-weight:850;max-width:760px}
+.cover-title em{font:italic 400 1.02em Georgia,serif;color:#74894d;letter-spacing:-.07em}
+.cover-desc{max-width:680px;color:#62685d;font-size:clamp(11px,1.08cqw,17px);line-height:1.75}
+.cover-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:25px}
+.cover-tags span{font:clamp(8px,.65cqw,11px) var(--mono);letter-spacing:.05em;border:1px solid var(--line);border-radius:99px;padding:7px 11px;background:#fbfaf5;color:#72786a}
+.cover-art{height:60%;min-height:240px;border-radius:22px;background:#20251f;position:relative;overflow:hidden;padding:8%;display:flex;flex-direction:column;justify-content:space-between;color:#f2f3eb;box-shadow:0 16px 40px rgba(27,33,23,.12)}
+.cover-art:before,.cover-art:after{content:"";position:absolute;border-radius:50%;filter:blur(3px);pointer-events:none}
+.cover-art:before{width:70%;aspect-ratio:1;right:-8%;top:-20%;background:radial-gradient(circle,#d4f58b 0,rgba(189,221,105,.05) 55%,transparent 68%);animation:coverGlow 7s ease-in-out infinite alternate}
+.cover-art:after{width:75%;aspect-ratio:1;left:-18%;bottom:-50%;background:radial-gradient(circle,#ff946d80 0,transparent 68%);animation:coverGlow 9s ease-in-out infinite alternate-reverse}
+@keyframes coverGlow{to{transform:translate(12%,-8%) scale(1.12)}}
+.cover-art-top,.cover-art-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;font:clamp(8px,.65cqw,11px) var(--mono);letter-spacing:.13em;color:#c0c9b8}
+.cover-art-center{position:relative;z-index:1}
+.cover-art-center b{display:block;font-size:clamp(30px,4.2cqw,64px);line-height:.92;letter-spacing:-.08em}
+.cover-art-center b em{color:var(--lime);font:italic 400 1.02em Georgia,serif}
+.cover-art-center p{color:#c3cbbb;font-size:clamp(9px,.75cqw,12px);margin:15px 0 0}
+.cover-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.cover-stat{border-top:1px solid var(--line);padding-top:10px}
+.cover-stat b{display:block;font-size:clamp(18px,2.1cqw,32px);letter-spacing:-.06em}
+.cover-stat small{font-size:clamp(8px,.65cqw,11px);color:var(--muted)}
+.cover-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:#8a8e82;font:clamp(8px,.62cqw,10px) var(--mono);letter-spacing:.12em}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:1.1% 0 1.5%;border-bottom:1px solid var(--line);min-height:0}
+.page-title-group{min-width:0}
+.page-eyebrow{color:#858b77;font-size:clamp(7px,.62cqw,10px)}
+.page-eyebrow span{color:var(--orange);padding:0 7px}
+.page-head h1{font-size:clamp(23px,2.65cqw,42px);line-height:1.04;letter-spacing:-.065em;margin:8px 0 6px;font-weight:850}
+.page-desc{font-size:clamp(9px,.8cqw,13px);line-height:1.55;color:#686e62;margin:0;max-width:910px}
+.category-pill{flex:none;border:1px solid #d8ddcb;background:#eef1e5;color:#64744b;padding:7px 12px;border-radius:99px;font:clamp(8px,.63cqw,10px) var(--mono);white-space:nowrap;letter-spacing:.04em}
+.page-body{display:grid;grid-template-columns:1.03fr .97fr;gap:2.2%;min-height:0;padding:1.7% 0 1.2%}
+.visual-column,.code-column{display:flex;flex-direction:column;min-width:0;min-height:0}
+.column-label{display:flex;align-items:center;justify-content:space-between;color:#7c8274;font:clamp(8px,.64cqw,10px) var(--mono);letter-spacing:.14em}
+.live-indicator{color:#778e4c;display:flex;align-items:center;gap:7px;letter-spacing:.06em}
+.live-indicator i{width:6px;height:6px;background:#9cbd58;border-radius:50%;box-shadow:0 0 0 4px #9cbd5825}
+.preview-frame{margin-top:10px;border:1px solid #d7d8cd;border-radius:17px;background:#fffef9;padding:11px;box-shadow:0 7px 24px rgba(33,38,28,.045);display:flex;flex-direction:column;flex:1;min-height:0}
+.preview-top{height:21px;display:flex;justify-content:space-between;align-items:flex-start;color:#a0a395;font:8px var(--mono);letter-spacing:.12em;padding:0 3px}
+.stage{height:100%;min-height:245px;flex:1;border-radius:12px;overflow:hidden;position:relative;background:#111719;border:1px solid rgba(0,0,0,.06);display:grid;place-items:center;color:#edf2e8}
+.preview-hint{font-size:clamp(8px,.68cqw,11px);color:#777d70;padding:10px 4px 1px;line-height:1.4}
+.tech-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tech-label{font:8px var(--mono);letter-spacing:.1em;color:#999d91;margin-right:4px}
+.tech-chip{border:1px solid #dedfd4;background:#f9f8f2;border-radius:5px;padding:4px 7px;color:#626b57;font:clamp(7px,.58cqw,9px) var(--mono)}
+.principle-note{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;margin-top:10px;border:1px solid #e1dfd3;border-radius:10px;background:#efeee6;min-height:54px}
+.note-icon{color:#829d49;font-size:15px;line-height:1.2}
+.principle-note b{display:block;font-size:clamp(8px,.67cqw,10px);margin-bottom:2px}
+.principle-note p{font-size:clamp(8px,.64cqw,10px);color:#73796c;line-height:1.45;margin:0}
+.code-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px;gap:12px}
+.code-head h2{font-size:clamp(18px,1.9cqw,29px);letter-spacing:-.06em;margin:4px 0 0}
+.code-language{font-size:8px;color:#8e9487;letter-spacing:.1em}
+.copy-btn{background:#20251f;color:#f6f6ed;border:0;border-radius:8px;padding:8px 11px;font-size:clamp(8px,.64cqw,10px);font-weight:700;cursor:pointer;white-space:nowrap;transition:transform .2s,background .2s}
+.copy-btn:hover{background:#45553a;transform:translateY(-1px)}
+.copy-btn span{color:var(--lime);padding-left:5px}
+.code-shell{display:flex;flex-direction:column;min-height:0;flex:1;border-radius:13px;overflow:hidden;border:1px solid #d8d9cf;background:#f9f8f2;box-shadow:0 7px 24px rgba(33,38,28,.035)}
+.code-toolbar{height:31px;flex:none;display:flex;align-items:center;gap:9px;padding:0 12px;background:#eeeee6;border-bottom:1px solid #dedfd5;color:#7e8377;font:8px var(--mono);letter-spacing:.08em}
+.window-dots{display:flex;gap:4px;margin-right:2px}
+.window-dots i{width:6px;height:6px;border-radius:50%;background:#c4c6b8}
+.window-dots i:first-child{background:#e4a28e}.window-dots i:nth-child(2){background:#e4cf88}.window-dots i:nth-child(3){background:#a9c18a}
+.code-lines{margin-left:auto;color:#a2a698}
+.source-code{margin:0;padding:14px 15px 18px;overflow:auto;min-height:0;flex:1;color:#303a31;font:clamp(8px,.69cqw,10.6px)/1.58 var(--mono);tab-size:2;white-space:pre;scrollbar-color:#c5cbb7 transparent;scrollbar-width:thin}
+.source-code code{font:inherit}
+.usage-card{flex:none;margin-top:10px;padding:11px 13px;border-left:3px solid var(--lime);background:#f0efe7;border-radius:0 9px 9px 0}
+.usage-label{font:8px var(--mono);letter-spacing:.13em;color:#87916f;margin-bottom:4px}
+.usage-card p{font-size:clamp(8px,.67cqw,10.5px);color:#73786d;line-height:1.45;margin:0}
+.page-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;color:#989c90;font:clamp(7px,.58cqw,9px) var(--mono);letter-spacing:.12em}
+.page-foot b{color:#d77d59}
+.page-foot span:last-child,.cover-bottom span:last-child{margin-right:225px}
+/* Original effect styles, scoped to each live preview. */
+/* demos */
+.mag-wrap{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(circle at 50% 50%,#26352a,transparent 65%)}.mag-btn{border:0;background:var(--lime);color:#10150a;padding:17px 27px;border-radius:100px;font-size:13px;font-weight:850;letter-spacing:.02em;cursor:pointer;box-shadow:0 12px 35px #b5e75b2b;transition:transform .18s ease-out}.mag-btn small{display:block;font-size:9px;font-weight:600;opacity:.65;margin-top:2px}
+.reveal-box{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.reveal-word{font-size:clamp(22px,4vw,38px);font-weight:850;letter-spacing:-.06em;opacity:0;transform:translateY(24px);animation:wordUp .65s cubic-bezier(.2,.8,.2,1) forwards}.reveal-word:nth-child(2){animation-delay:.1s}.reveal-word:nth-child(3){animation-delay:.2s}.reveal-word:nth-child(4){animation-delay:.3s}.reveal-word:nth-child(5){animation-delay:.4s}@keyframes wordUp{to{opacity:1;transform:translateY(0)}}
+.aurora{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 40%,#a0ef6355,transparent 38%),radial-gradient(ellipse at 75% 25%,#8064ff55,transparent 34%),radial-gradient(ellipse at 65% 85%,#ff6e5b44,transparent 34%),#101418;filter:saturate(1.15);background-size:140% 140%;animation:auroraMove 9s ease-in-out infinite alternate}.aurora-label{position:relative;z-index:1;font-size:28px;font-weight:800;letter-spacing:-.06em;text-shadow:0 3px 25px #000}.aurora-label span{color:var(--lime)}@keyframes auroraMove{0%{background-position:0% 30%}50%{background-position:100% 60%}100%{background-position:20% 100%}}
+.tilt-scene{perspective:900px;width:230px;height:150px}.tilt-card{width:100%;height:100%;border-radius:16px;padding:18px;background:linear-gradient(135deg,#263d30,#111c1b 70%);border:1px solid #8eae714c;box-shadow:0 25px 45px #0008;transform-style:preserve-3d;transition:transform .15s ease-out;position:relative}.tilt-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#c9ff9c3b,transparent 48%)}.tilt-card strong{display:block;font-size:25px;letter-spacing:-.06em;transform:translateZ(35px)}.tilt-card small{color:#b7c6b4;font-size:10px;display:block;margin-top:10px;transform:translateZ(22px)}.tilt-chip{position:absolute;right:15px;bottom:15px;color:var(--lime);font:9px var(--mono);transform:translateZ(28px)}
+.marquee{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}.marquee-track{display:flex;gap:18px;width:max-content;animation:marquee 18s linear infinite}.marquee:hover .marquee-track{animation-play-state:paused}.marquee-item{font-size:30px;font-weight:850;letter-spacing:-.07em;white-space:nowrap;color:#e6eddf}.marquee-item i{font-style:normal;color:var(--lime);padding:0 8px}@keyframes marquee{to{transform:translateX(-50%)}}
+.scroll-demo{width:80%;max-width:420px}.scroll-demo .bar{height:7px;background:#26302b;border-radius:10px;margin:13px 0;overflow:hidden}.scroll-demo .bar span{display:block;height:100%;width:var(--w);border-radius:10px;background:linear-gradient(90deg,var(--lime),#65d6b3);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.scroll-demo.is-visible .bar span{transform:scaleX(1)}.scroll-demo b{font-size:22px;letter-spacing:-.04em}.scroll-demo small{font-size:10px;color:var(--muted)}
+.parallax-scene{width:100%;height:100%;position:absolute;inset:0;overflow:hidden;background:linear-gradient(#172438,#526780 65%,#e1a77c)}.sun{position:absolute;width:65px;height:65px;border-radius:50%;background:#ffd9a3;left:65%;top:22%;box-shadow:0 0 55px #ffcf8e88}.mountain{position:absolute;bottom:-2px;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:160px solid #293b43;left:5%;transform:translateX(var(--px,0))}.mountain.m2{left:40%;border-left-width:220px;border-right-width:220px;border-bottom-width:205px;border-bottom-color:#1e3039;transform:translateX(var(--px2,0))}.parallax-copy{position:relative;z-index:3;text-align:center;text-shadow:0 2px 12px #17202b;font-size:24px;font-weight:850;letter-spacing:-.05em}
+.svg-demo{width:90%;max-width:460px}.svg-demo svg{width:100%;overflow:visible}.draw-path{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:drawLine 3s ease-in-out infinite alternate}.draw-path.p2{stroke:var(--orange);stroke-width:1.5;animation-delay:.3s}@keyframes drawLine{to{stroke-dashoffset:0}}
+#particleCanvas{position:absolute;inset:0;width:100%;height:100%}.particle-label{position:relative;z-index:2;background:#101619a8;padding:10px 16px;border:1px solid #ffffff1b;border-radius:999px;font:10px var(--mono);color:#d5e3d5;backdrop-filter:blur(8px)}
+.spot-stage{width:100%;height:100%;display:grid;place-items:center;background:radial-gradient(circle at var(--x,50%) var(--y,50%),#c7f36b26,transparent 24%),#111719}.spot-stage span{font-size:27px;font-weight:850;letter-spacing:-.06em;color:#dce7da}.spot-stage span em{color:var(--lime);font-style:normal}
+.ripple-btn{position:relative;overflow:hidden;border:1px solid #89a45f;background:#202d22;color:#e9f5e1;padding:15px 25px;border-radius:10px;cursor:pointer;font-weight:700}.ripple{position:absolute;border-radius:50%;background:#d4ff8a70;transform:scale(0);animation:ripple .65s ease-out;pointer-events:none}@keyframes ripple{to{transform:scale(4);opacity:0}}
+.flip-scene{perspective:800px;width:210px;height:140px}.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:pointer}.flip-card.flipped{transform:rotateY(180deg)}.flip-face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #6d8e61;border-radius:14px;display:grid;place-items:center;text-align:center;padding:15px;background:linear-gradient(135deg,#293c2b,#111917)}.flip-face.back{transform:rotateY(180deg);background:linear-gradient(135deg,#40342c,#17191a);border-color:#a6785c}.flip-face b{font-size:22px;letter-spacing:-.05em}.flip-face small{font-size:10px;color:#b5c5b1}
+.carousel-demo{width:100%;height:100%;display:flex;align-items:center;gap:10px;padding:18px;overflow:auto;scroll-snap-type:x mandatory;cursor:grab;scrollbar-width:none;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}.carousel-demo *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}.carousel-demo.is-dragging{cursor:grabbing;scroll-snap-type:none}.carousel-demo::-webkit-scrollbar{display:none}.slide{flex:0 0 65%;height:175px;border-radius:12px;scroll-snap-align:center;display:grid;place-items:center;font-size:28px;font-weight:850;letter-spacing:-.06em;background:linear-gradient(135deg,#314638,#1b2522);user-select:none;-webkit-user-select:none;-webkit-user-drag:none}.slide:nth-child(2){background:linear-gradient(135deg,#413142,#241d2d)}.slide:nth-child(3){background:linear-gradient(135deg,#34475e,#1a2737)}.slide:nth-child(4){background:linear-gradient(135deg,#55432d,#2b241b)}
+.counter-demo{text-align:center}.counter-demo strong{font-size:62px;letter-spacing:-.08em;color:var(--lime);line-height:1}.counter-demo small{display:block;color:var(--muted);font-size:10px;letter-spacing:.14em;margin-top:8px}
+.modal-trigger{background:var(--lime);color:#11150b;border:0;border-radius:99px;padding:13px 19px;font-size:12px;font-weight:850;cursor:pointer}.modal-backdrop{position:absolute;inset:0;background:#0009;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.25s}.modal-backdrop.open{opacity:1;visibility:visible}.modal-box{width:min(270px,85%);padding:22px;border:1px solid #52644a;border-radius:15px;background:#19201c;transform:translateY(18px) scale(.96);transition:.3s}.modal-backdrop.open .modal-box{transform:none}.modal-box h4{margin:0 0 6px;font-size:18px}.modal-box p{font-size:11px;color:var(--muted);margin:0 0 15px}.modal-close{border:1px solid #465247;background:transparent;border-radius:99px;padding:7px 12px;font-size:10px;cursor:pointer}
+.toast-area{display:grid;gap:9px}.toast-btn{border:1px solid #91b26d;background:#1c2a20;color:#e9f6dc;border-radius:9px;padding:12px 18px;cursor:pointer;font-size:12px}.toast{position:absolute;bottom:15px;left:50%;transform:translate(-50%,20px);opacity:0;background:#d8f8ae;color:#14200e;padding:10px 15px;border-radius:9px;font-size:11px;font-weight:800;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+.skeleton-card{width:75%;max-width:330px;padding:15px;border:1px solid #293332;border-radius:12px;background:#151c1e}.sk{background:linear-gradient(90deg,#222d2e 25%,#354343 40%,#222d2e 60%);background-size:300% 100%;animation:shimmer 1.5s infinite;border-radius:6px}.sk.image{height:75px;margin-bottom:12px}.sk.line{height:9px;margin:8px 0;width:90%}.sk.line.short{width:55%}@keyframes shimmer{to{background-position:-150% 0}}
+.accordion{width:82%;max-width:420px}.acc-item{border-bottom:1px solid #35413b}.acc-head{padding:12px 2px;display:flex;justify-content:space-between;cursor:pointer;font-size:12px}.acc-head b{color:var(--lime);font:14px var(--mono)}.acc-body{max-height:0;overflow:hidden;color:var(--muted);font-size:11px;transition:max-height .35s ease,padding .35s}.acc-item.open .acc-body{max-height:80px;padding:0 0 12px}.acc-item.open .acc-head b{transform:rotate(45deg)}
+.loader-set{display:flex;align-items:center;gap:35px}.orbit{width:58px;height:58px;border:1px solid #5d7048;border-radius:50%;position:relative;animation:spin 2s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--lime);top:1px;left:24px;box-shadow:0 0 14px var(--lime)}.orbit:after{width:5px;height:5px;background:var(--orange);top:auto;bottom:4px;left:3px;box-shadow:0 0 12px var(--orange)}@keyframes spin{to{transform:rotate(360deg)}}.loader-text{font:10px var(--mono);letter-spacing:.1em;color:#bcc9bb}
+.progress-demo{width:80%;max-width:430px}.progress-demo label{display:flex;justify-content:space-between;font-size:10px;color:#b5c1b7}.progress-track{height:5px;background:#2a3430;border-radius:9px;margin-top:9px;overflow:hidden}.progress-track i{display:block;width:var(--p,0%);height:100%;background:var(--lime);transition:width .12s}
+
+/* Preview-stage refinements */
+.stage .mag-wrap{border-radius:12px}
+.stage .reveal-word{color:#eff3e8}
+.stage .parallax-scene{border-radius:12px}
+.stage .carousel-demo{border-radius:12px}
+.stage .scroll-demo{width:78%;max-width:430px}
+.stage .particle-label{font-size:9px}
+.stage .modal-backdrop{z-index:8}
+.stage .toast{z-index:5}
+.stage .reader-demo{position:absolute;inset:0;background:#f9f8f2;color:#273027;display:flex;flex-direction:column;overflow:hidden}
+.reader-top{padding:13px 17px 11px;background:#fffef9;border-bottom:1px solid #e5e4db;flex:none}
+.reader-topline{display:flex;justify-content:space-between;color:#858b7d;font:9px var(--mono);letter-spacing:.12em}
+.reader-topline strong{color:#6e8744;font-size:10px}
+.reader-track{height:4px;background:#e7e9df;border-radius:9px;margin-top:9px;overflow:hidden}
+.reader-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,#bddd69,#80a84a);transition:width .12s}
+.reader-scroll{flex:1;min-height:0;overflow:auto;padding:10px 24px 28px;max-width:560px;width:100%;align-self:center;scrollbar-width:thin;scrollbar-color:#c3c9b5 transparent}
+.reader-kicker{color:#9b9d90!important;font:8px var(--mono)!important;letter-spacing:.14em;margin:9px 0!important}
+.reader-scroll h3{font-size:22px;letter-spacing:-.06em;margin:5px 0 13px;color:#293126}
+.reader-scroll p{font-size:10px;line-height:1.85;color:#73796d;margin:0 0 11px}
+/* Deck navigation */
+.deck-controls{position:absolute;z-index:80;right:2.1%;bottom:1.1%;display:flex;align-items:center;gap:7px}
+.nav-btn{width:32px;height:30px;border:1px solid #d5d6ca;background:#fffef9;border-radius:8px;display:grid;place-items:center;cursor:pointer;color:#48503e;font-size:14px;box-shadow:0 2px 6px #242b1a0b;transition:.2s}
+.nav-btn:hover{background:#e9eedc;border-color:#cbd7b5}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.nav-counter{font:9px var(--mono);color:#8a8f82;min-width:54px;text-align:center}
+.deck-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#e4e3d9;z-index:90}
+.deck-progress i{display:block;width:0;height:100%;background:#a5c85a;transition:width .25s}
+.nav-trigger,.replay-btn{border:1px solid #d5d6ca;background:#fffef9;border-radius:8px;padding:6px 10px;font-size:9px;color:#646b5c;cursor:pointer;display:flex;align-items:center;gap:5px;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s}.nav-trigger:hover,.replay-btn:hover{background:#e9eedc;border-color:#cbd7b5}.replay-btn .replay-icon{font-size:13px;line-height:1;color:#718b45}.replay-btn:active{transform:scale(.96)}
+.nav-panel{position:absolute;z-index:100;right:2%;bottom:6%;width:min(320px,44%);max-height:72%;overflow:auto;padding:12px;background:#fffef9;border:1px solid #d8d9ce;border-radius:13px;box-shadow:0 15px 45px rgba(25,31,22,.17);display:none}
+.nav-panel.open{display:block}
+.nav-panel-head{font-size:10px;color:#7a806f;letter-spacing:.12em;margin:2px 4px 10px;font-family:var(--mono)}
+.nav-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.nav-item{text-align:left;border:1px solid transparent;background:#f5f4ed;border-radius:7px;padding:7px 8px;font-size:9px;color:#596150;cursor:pointer;display:flex;gap:7px;align-items:center;min-width:0}
+.nav-item span{font:8px var(--mono);color:#a0a58f}
+.nav-item.active,.nav-item:hover{background:#edf2e2;border-color:#d5dfc3;color:#39452d}
+.nav-hint{font:8px var(--mono);color:#a1a496;margin:10px 4px 2px}
+/* Title page footer control and focus */
+button:focus-visible{outline:2px solid #90aa56;outline-offset:2px}
+@media(max-aspect-ratio:16/9){.page{padding-left:2.8%;padding-right:2.8%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Readability + canvas fill pass (v2) */
+html,body{font-size:16px}
+.page{padding:2.65% 2.9% 1.45%}
+.topline{left:2.9%;right:2.9%;top:1.7%;font-size:clamp(9px,.72cqw,12px)}
+.brand-mark{width:22px;height:22px;font-size:13px}
+.cover-page{padding-top:6.2%}
+.cover-grid{grid-template-columns:1.08fr .92fr;gap:3.8%}
+.cover-title{font-size:clamp(52px,6.8cqw,108px);max-width:850px;margin:22px 0 26px}
+.cover-desc{font-size:clamp(14px,1.22cqw,20px);max-width:760px;line-height:1.72}
+.cover-kicker,.page-eyebrow{font-size:clamp(9px,.76cqw,13px)}
+.cover-tags{gap:9px;margin-top:30px}
+.cover-tags span{font-size:clamp(9px,.7cqw,12px);padding:8px 13px}
+.cover-art{min-height:275px;border-radius:24px}
+.cover-art-center b{font-size:clamp(38px,4.8cqw,76px)}
+.cover-art-center p{font-size:clamp(12px,.9cqw,15px)}
+.cover-stats{gap:15px;margin-top:28px}
+.cover-stat b{font-size:clamp(22px,2.35cqw,38px)}
+.cover-stat small{font-size:clamp(10px,.74cqw,12px)}
+.page-head{padding:1.25% 0 1.7%;gap:24px}
+.page-eyebrow{font-size:clamp(9px,.72cqw,12px)}
+.page-head h1{font-size:clamp(28px,3.35cqw,54px);margin:10px 0 8px;line-height:1.02}
+.page-desc{font-size:clamp(11px,.98cqw,16px);line-height:1.55;max-width:1000px}
+.category-pill{font-size:clamp(9px,.72cqw,12px);padding:8px 14px}
+.page-body{grid-template-columns:1fr 1fr;gap:1.7%;padding:1.45% 0 1.05%}
+.column-label{font-size:clamp(9px,.73cqw,12px)}
+.preview-frame{margin-top:11px;padding:13px;border-radius:19px}
+.preview-top{height:25px;font-size:clamp(9px,.67cqw,11px);padding:0 4px}
+.stage{min-height:270px;border-radius:14px}
+.preview-hint{font-size:clamp(10px,.82cqw,13px);padding:12px 5px 2px;line-height:1.5}
+.tech-row{gap:8px;margin-top:13px}
+.tech-label{font-size:clamp(8px,.64cqw,10px)}
+.tech-chip{font-size:clamp(8px,.68cqw,11px);padding:5px 8px}
+.principle-note{gap:12px;padding:13px 15px;margin-top:11px;min-height:60px}
+.note-icon{font-size:18px}
+.principle-note b{font-size:clamp(10px,.78cqw,13px)}
+.principle-note p{font-size:clamp(9px,.76cqw,12px);line-height:1.48}
+.code-head{margin-bottom:11px}
+.code-head h2{font-size:clamp(23px,2.18cqw,35px)}
+.code-language{font-size:clamp(9px,.67cqw,11px)}
+.copy-btn{padding:9px 13px;font-size:clamp(9px,.72cqw,12px)}
+.code-toolbar{height:35px;font-size:clamp(9px,.67cqw,11px);padding:0 13px}
+.window-dots i{width:7px;height:7px}
+.source-code{padding:16px 17px 20px;font-size:clamp(10px,.92cqw,14px);line-height:1.5}
+.usage-card{margin-top:11px;padding:13px 15px}
+.usage-label{font-size:clamp(9px,.66cqw,11px)}
+.usage-card p{font-size:clamp(10px,.8cqw,13px);line-height:1.5}
+.page-foot{padding-top:11px;font-size:clamp(8px,.68cqw,11px)}
+.deck-controls{right:2.2%;bottom:1.05%;gap:8px}
+.nav-btn{width:38px;height:35px;font-size:17px}
+.nav-counter{font-size:clamp(9px,.68cqw,11px);min-width:62px}
+.nav-trigger,.replay-btn{padding:8px 12px;font-size:clamp(9px,.72cqw,12px);gap:7px}
+.replay-btn .replay-icon{font-size:16px}
+.nav-panel{width:min(390px,46%);padding:14px}
+.nav-panel-head{font-size:12px}
+.nav-item{padding:9px 10px;font-size:11px}
+.nav-item span{font-size:9px}
+.nav-hint{font-size:9px}
+
+
+/* Larger live-demo typography and proportions */
+.mag-btn{font-size:clamp(15px,1.12cqw,19px);padding:19px 31px}
+.mag-btn small{font-size:clamp(10px,.75cqw,12px)}
+.reveal-word{font-size:clamp(30px,4.5cqw,58px)}
+.aurora-label{font-size:clamp(34px,3.2cqw,50px)}
+.tilt-scene{width:min(76%,310px);height:190px}
+.tilt-card{padding:22px}
+.tilt-card strong{font-size:clamp(27px,2.25cqw,36px)}
+.tilt-card small{font-size:clamp(11px,.85cqw,14px)}
+.tilt-chip{font-size:clamp(9px,.7cqw,12px)}
+.marquee-item{font-size:clamp(34px,3.25cqw,52px)}
+.scroll-demo b{font-size:clamp(26px,2.1cqw,34px)}
+.scroll-demo small{font-size:clamp(11px,.84cqw,14px)}
+.parallax-copy{font-size:clamp(28px,2.65cqw,42px)}
+.particle-label{font-size:clamp(11px,.86cqw,14px);padding:12px 18px}
+.stage .particle-label{font-size:clamp(11px,.86cqw,14px)}
+.spot-stage span{font-size:clamp(34px,3.15cqw,50px)}
+.ripple-btn{font-size:clamp(14px,1.05cqw,17px);padding:17px 28px}
+.flip-scene{width:270px;height:180px}
+.flip-face b{font-size:clamp(24px,1.9cqw,31px)}
+.flip-face small{font-size:clamp(11px,.82cqw,13px)}
+.slide{height:215px;font-size:clamp(32px,2.7cqw,44px)}
+.counter-demo strong{font-size:clamp(70px,6.4cqw,100px)}
+.counter-demo small{font-size:clamp(11px,.84cqw,14px)}
+.modal-trigger{font-size:clamp(14px,1.02cqw,17px);padding:15px 22px}
+.modal-box{width:min(350px,88%);padding:26px}
+.modal-box h4{font-size:clamp(20px,1.55cqw,25px)}
+.modal-box p{font-size:clamp(12px,.9cqw,15px);line-height:1.6}
+.modal-close{font-size:clamp(11px,.8cqw,13px);padding:8px 14px}
+.toast-btn{font-size:clamp(14px,1cqw,17px);padding:14px 20px}
+.toast{font-size:clamp(12px,.9cqw,15px);padding:12px 17px}
+.skeleton-card{max-width:390px;padding:18px}
+.sk.image{height:95px}
+.accordion{max-width:520px}
+.acc-head{font-size:clamp(14px,1.05cqw,17px);padding:14px 3px}
+.acc-body{font-size:clamp(12px,.9cqw,15px)}
+.acc-item.open .acc-body{max-height:100px}
+.orbit{width:70px;height:70px}
+.orbit:before{left:30px}
+.loader-text{font-size:clamp(11px,.86cqw,14px)}
+.reader-topline{font-size:clamp(9px,.7cqw,11px)}
+.reader-topline strong{font-size:clamp(10px,.78cqw,13px)}
+.reader-scroll h3{font-size:clamp(24px,2cqw,32px)}
+.reader-scroll p{font-size:clamp(11px,.86cqw,14px);line-height:1.8}
+.reader-kicker{font-size:clamp(9px,.7cqw,11px)!important}
+
+
+/* Keep footer metadata clear of the persistent slide controls. */
+.page-foot{justify-content:flex-start;gap:4%}.page-foot span:last-child{display:none}
+
+</style>
+</head>
+<body>
+<div class="deck-wrap">
+<div class="deck" id="deck">
+  <div class="topline"><div class="brand"><span class="brand-mark">✳</span> FIELD NOTES / DIGITAL CRAFT</div><div class="top-status"><i></i> MOTION STUDY · 20 INTERACTIVE EFFECTS</div></div>
+  <section class="page cover-page active" data-page="0" aria-label="封面">
+    <div class="cover-grid">
+      <div>
+        <div class="cover-kicker">A visual presentation for front-end craft</div>
+        <h1 class="cover-title">网页动效<br><em>效果与源码。</em></h1>
+        <div class="cover-tags"><span>HTML + CSS</span><span>JavaScript</span><span>SVG / Canvas</span><span>UI & Motion Libraries</span></div>
+        <div class="cover-stats">
+          <div class="cover-stat"><b>20</b><small>INTERACTIVE EFFECTS</small></div>
+          <div class="cover-stat"><b>20</b><small>SOURCE SNIPPETS</small></div>
+          <div class="cover-stat"><b>16:9</b><small>WIDE PRESENTATION</small></div>
+        </div>
+      </div>
+      <div class="cover-art">
+        <div class="cover-art-top"><span>DESIGN SYSTEM / 2026</span><span>001—020</span></div>
+        <div class="cover-art-center"><b>MAKE IT<br><em>move.</em></b><p>See the motion. Read the code.<br>Build with intention.</p></div>
+        <div class="cover-art-bottom"><span>CSS / POINTER / SCROLL / CANVAS</span><span>✳</span></div>
+      </div>
+    </div>
+    <div class="cover-bottom"><span>20 EFFECTS · ONE PAGE PER MOTION</span><span>按 ← → 翻页 · 点击目录跳转 · 可复制源码</span><span>FIELD GUIDE / ENDLESS CRAFT</span></div>
+  </section>
+  
+<section class="page effect-page" data-page="1" aria-label="磁吸按钮 · Magnetic CTA">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 01 — 20</div>
+      <h1>磁吸按钮 · Magnetic CTA</h1>
+      <p class="page-desc">按钮会轻微追随鼠标，营造有弹性的“吸附”触感。适合首屏 CTA、重要操作入口；不要用于密集表格里的每一个按钮。</p>
+    </div>
+    <div class="category-pill">指针交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="1"><div class="mag-wrap"><button class="mag-btn magnetic">来试试我<small>MOVE YOUR CURSOR</small></button></div></div>
+        <div class="preview-hint">把鼠标移到按钮上，感受它轻轻跟随指针的吸附反馈。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">HTML</span><span class="tech-chip">CSS transform</span><span class="tech-chip">Pointer Events</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>关键点：移动幅度一般控制在鼠标偏移量的 0.1–0.25；用 pointerleave 回弹。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="1">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-01.snippet</span><span class="code-lines">14 LINES</span></div><pre class="source-code"><code id="source-1">&lt;button class=&quot;magnetic&quot;&gt;Get started&lt;/button&gt;
+
+.magnetic { transition: transform .18s ease-out; }
+
+const btn = document.querySelector(&#x27;.magnetic&#x27;);
+btn.addEventListener(&#x27;pointermove&#x27;, e =&gt; {
+  const r = btn.getBoundingClientRect();
+  const x = e.clientX - r.left - r.width / 2;
+  const y = e.clientY - r.top - r.height / 2;
+  btn.style.transform = `translate(${x * .18}px, ${y * .22}px)`;
+});
+btn.addEventListener(&#x27;pointerleave&#x27;, () =&gt; {
+  btn.style.transform = &#x27;translate(0, 0)&#x27;;
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>按钮会轻微追随鼠标，营造有弹性的“吸附”触感。适合首屏 CTA、重要操作入口；不要用于密集表格里的每一个按钮。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>01</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="2" aria-label="文字错落揭示 · Stagger Reveal">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 02 — 20</div>
+      <h1>文字错落揭示 · Stagger Reveal</h1>
+      <p class="page-desc">文字按顺序上移并淡入，适合标题、章节开场、产品卖点。节奏由 animation-delay 控制；复杂分词可以由 JS 自动拆分。</p>
+    </div>
+    <div class="category-pill">CSS 动画</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="2"><div class="reveal-box"><span class="reveal-word">MAKE</span><span class="reveal-word">IT</span><span class="reveal-word" style="color:var(--lime)">MOVE</span><span class="reveal-word">.</span></div></div>
+        <div class="preview-hint">文字会按顺序浮现；切换页面后动画会重新播放。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS @keyframes</span><span class="tech-chip">opacity</span><span class="tech-chip">transform</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>建议使用 transform + opacity，避免对 width / top / margin 等布局属性做连续动画。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="2">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-02.snippet</span><span class="code-lines">14 LINES</span></div><pre class="source-code"><code id="source-2">&lt;span class=&quot;word&quot;&gt;MAKE&lt;/span&gt;
+&lt;span class=&quot;word&quot; style=&quot;--i:1&quot;&gt;IT&lt;/span&gt;
+&lt;span class=&quot;word&quot; style=&quot;--i:2&quot;&gt;MOVE&lt;/span&gt;
+
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: reveal .65s cubic-bezier(.2,.8,.2,1) forwards;
+  animation-delay: calc(var(--i, 0) * 100ms);
+}
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>文字按顺序上移并淡入，适合标题、章节开场、产品卖点。节奏由 animation-delay 控制；复杂分词可以由 JS 自动拆分。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>02</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="3" aria-label="流动极光背景 · Aurora">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 03 — 20</div>
+      <h1>流动极光背景 · Aurora</h1>
+      <p class="page-desc">多个径向渐变叠加并缓慢改变背景位置，形成柔和的色彩流动。适合 Hero 背景、空状态和品牌氛围，不要放在正文文字背后影响可读性。</p>
+    </div>
+    <div class="category-pill">CSS 动画</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="3"><div class="aurora"></div><div class="aurora-label">Beyond <span>ordinary.</span></div></div>
+        <div class="preview-hint">观察渐变色团缓慢漂移，形成柔和的极光氛围。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS gradients</span><span class="tech-chip">filter</span><span class="tech-chip">keyframes</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>不需要图片即可实现；注意控制渐变层数量与动画面积，移动端可降低饱和度和速度。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="3">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-03.snippet</span><span class="code-lines">12 LINES</span></div><pre class="source-code"><code id="source-3">.aurora {
+  background:
+    radial-gradient(ellipse at 20% 40%, #a0ef6355, transparent 38%),
+    radial-gradient(ellipse at 75% 25%, #8064ff55, transparent 34%),
+    radial-gradient(ellipse at 65% 85%, #ff6e5b44, transparent 34%),
+    #101418;
+  background-size: 140% 140%;
+  animation: aurora 9s ease-in-out infinite alternate;
+}
+@keyframes aurora {
+  to { background-position: 100% 80%; }
+}</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>多个径向渐变叠加并缓慢改变背景位置，形成柔和的色彩流动。适合 Hero 背景、空状态和品牌氛围，不要放在正文文字背后影响可读性。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>03</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="4" aria-label="3D 倾斜卡片 · Tilt Card">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 04 — 20</div>
+      <h1>3D 倾斜卡片 · Tilt Card</h1>
+      <p class="page-desc">根据鼠标位置计算 rotateX / rotateY，并通过 perspective 制造纵深。适合作品集封面、产品卡片和少量重点模块。</p>
+    </div>
+    <div class="category-pill">指针交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="4"><div class="tilt-scene"><div class="tilt-card"><strong>CREATIVE<br/>DEVELOPMENT</strong><small>Move your cursor around the card.</small><span class="tilt-chip">01 / 3D</span></div></div></div>
+        <div class="preview-hint">在卡片上移动鼠标，观察透视倾斜与高光位置变化。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS perspective</span><span class="tech-chip">transform-style</span><span class="tech-chip">JavaScript</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>移动端无 hover，可默认平放；不要对大面积复杂 DOM 做高频 3D 变换。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="4">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-04.snippet</span><span class="code-lines">13 LINES</span></div><pre class="source-code"><code id="source-4">.scene { perspective: 900px; }
+.card { transform-style: preserve-3d; }
+
+card.addEventListener(&#x27;pointermove&#x27;, e =&gt; {
+  const r = card.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width - .5;
+  const py = (e.clientY - r.top) / r.height - .5;
+  card.style.transform =
+    `rotateX(${-py * 12}deg) rotateY(${px * 14}deg)`;
+});
+card.addEventListener(&#x27;pointerleave&#x27;, () =&gt; {
+  card.style.transform = &#x27;rotateX(0) rotateY(0)&#x27;;
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>根据鼠标位置计算 rotateX / rotateY，并通过 perspective 制造纵深。适合作品集封面、产品卡片和少量重点模块。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>04</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="5" aria-label="无缝循环跑马灯 · Marquee">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 05 — 20</div>
+      <h1>无缝循环跑马灯 · Marquee</h1>
+      <p class="page-desc">复制一组内容并持续平移，形成无缝循环。适合 Logo 墙、合作伙伴、关键词带和视觉节奏段落；悬停暂停可以提升可控性。</p>
+    </div>
+    <div class="category-pill">CSS 动画</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="5"><div class="marquee"><div class="marquee-track"><div class="marquee-item">DESIGN <i>✳</i> CODE <i>✳</i> MOTION <i>✳</i> REPEAT <i>✳</i></div><div class="marquee-item">DESIGN <i>✳</i> CODE <i>✳</i> MOTION <i>✳</i> REPEAT <i>✳</i></div></div></div></div>
+        <div class="preview-hint">跑马灯无缝循环；将鼠标悬停在轨道上可暂停。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS animation</span><span class="tech-chip">flex</span><span class="tech-chip">mask-image</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>无缝的前提是两组内容宽度完全相同；第二组应使用 aria-hidden，避免屏幕阅读器重复朗读。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="5">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-05.snippet</span><span class="code-lines">08 LINES</span></div><pre class="source-code"><code id="source-5">&lt;div class=&quot;track&quot;&gt;
+  &lt;div&gt;DESIGN · CODE · MOTION ·&lt;/div&gt;
+  &lt;div aria-hidden=&quot;true&quot;&gt;DESIGN · CODE · MOTION ·&lt;/div&gt;
+&lt;/div&gt;
+
+.track { display:flex; width:max-content; animation: loop 18s linear infinite; }
+.track:hover { animation-play-state: paused; }
+@keyframes loop { to { transform: translateX(-50%); } }</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>复制一组内容并持续平移，形成无缝循环。适合 Logo 墙、合作伙伴、关键词带和视觉节奏段落；悬停暂停可以提升可控性。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>05</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="6" aria-label="横向进度条 · Scroll Reveal">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 06 — 20</div>
+      <h1>横向进度条 · Scroll Reveal</h1>
+      <p class="page-desc">元素接近视口时触发进入动画。此卡片演示会在进入视口时执行；实际项目可对整页多个元素批量观察。</p>
+    </div>
+    <div class="category-pill">滚动驱动</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="6"><div class="scroll-demo" id="scrollDemo"><b>Reveal on view.</b><small>IntersectionObserver + CSS transition</small><div class="bar"><span style="--w:94%"></span></div><div class="bar"><span style="--w:76%"></span></div><div class="bar"><span style="--w:88%"></span></div></div></div>
+        <div class="preview-hint">进入本页后，进度条会依次展开，模拟元素进入视口。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">IntersectionObserver</span><span class="tech-chip">CSS transition</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>一次性入场动画建议触发后 unobserve；长页面避免监听 scroll 并在每帧遍历大量元素。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="6">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-06.snippet</span><span class="code-lines">13 LINES</span></div><pre class="source-code"><code id="source-6">.reveal { opacity:0; transform:translateY(24px); transition:.7s ease; }
+.reveal.is-visible { opacity:1; transform:none; }
+
+const observer = new IntersectionObserver((entries) =&gt; {
+  entries.forEach(entry =&gt; {
+    if (entry.isIntersecting) {
+      entry.target.classList.add(&#x27;is-visible&#x27;);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll(&#x27;.reveal&#x27;).forEach(el =&gt; observer.observe(el));</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>元素接近视口时触发进入动画。此卡片演示会在进入视口时执行；实际项目可对整页多个元素批量观察。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>06</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="7" aria-label="多层视差场景 · Parallax">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 07 — 20</div>
+      <h1>多层视差场景 · Parallax</h1>
+      <p class="page-desc">不同图层以不同位移比例跟随鼠标，制造空间层次。适合品牌 Hero、插画场景和专题页；优先用少量图层，不要让内容偏离阅读中心。</p>
+    </div>
+    <div class="category-pill">指针交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="7"><div class="parallax-scene"><div class="sun"></div><div class="mountain"></div><div class="mountain m2"></div><div class="parallax-copy">A little more depth.</div></div></div>
+        <div class="preview-hint">移动鼠标，前后山体以不同速度偏移，形成空间层次。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS variables</span><span class="tech-chip">pointermove</span><span class="tech-chip">transform</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>也可以由 scrollY 驱动纵向视差；移动端建议关闭或降低幅度。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="7">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-07.snippet</span><span class="code-lines">10 LINES</span></div><pre class="source-code"><code id="source-7">scene.addEventListener(&#x27;pointermove&#x27;, e =&gt; {
+  const r = scene.getBoundingClientRect();
+  const x = (e.clientX - r.left) / r.width - .5;
+  const y = (e.clientY - r.top) / r.height - .5;
+  scene.style.setProperty(&#x27;--x&#x27;, `${x * 18}px`);
+  layers.forEach((layer, i) =&gt; {
+    const depth = (i + 1) * 5;
+    layer.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+  });
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>不同图层以不同位移比例跟随鼠标，制造空间层次。适合品牌 Hero、插画场景和专题页；优先用少量图层，不要让内容偏离阅读中心。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>07</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="8" aria-label="SVG 路径描边 · Line Draw">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 08 — 20</div>
+      <h1>SVG 路径描边 · Line Draw</h1>
+      <p class="page-desc">利用 SVG stroke-dasharray / dashoffset 让路径像被画出来一样。适合 Logo、流程路径、数据可视化装饰和章节分隔线。</p>
+    </div>
+    <div class="category-pill">SVG / Canvas</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="8"><div class="svg-demo"><svg aria-label="animated line drawing" viewbox="0 0 460 150"><path class="draw-path" d="M12 120 C55 10 95 10 130 100 S210 190 245 72 S320 -5 355 83 S410 125 448 28"></path><path class="draw-path p2" d="M12 130 C55 20 95 20 130 110 S210 200 245 82 S320 5 355 93 S410 135 448 38"></path></svg></div></div>
+        <div class="preview-hint">SVG 路径会反复描边，观察两条线错开的绘制节奏。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">SVG path</span><span class="tech-chip">stroke-dasharray</span><span class="tech-chip">CSS keyframes</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>路径长度不同，dasharray 值需要匹配；可在 JS 中通过 getTotalLength() 自动设置。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="8">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-08.snippet</span><span class="code-lines">10 LINES</span></div><pre class="source-code"><code id="source-8">&lt;svg viewBox=&quot;0 0 400 120&quot;&gt;
+  &lt;path class=&quot;draw&quot; d=&quot;M10 80 C80 0 130 120 200 55 S320 10 390 90&quot; /&gt;
+&lt;/svg&gt;
+
+.draw {
+  fill:none; stroke:#c7f36b; stroke-width:3;
+  stroke-dasharray:1000; stroke-dashoffset:1000;
+  animation: draw 2.6s ease forwards;
+}
+@keyframes draw { to { stroke-dashoffset:0; } }</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>利用 SVG stroke-dasharray / dashoffset 让路径像被画出来一样。适合 Logo、流程路径、数据可视化装饰和章节分隔线。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>08</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="9" aria-label="粒子连线背景 · Particle Network">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 09 — 20</div>
+      <h1>粒子连线背景 · Particle Network</h1>
+      <p class="page-desc">Canvas 绘制粒子与近邻连线，鼠标移动时增加局部吸引感。适合科技产品 Hero 或抽象背景；粒子数量必须按设备性能调整。</p>
+    </div>
+    <div class="category-pill">SVG / Canvas</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="9"><canvas id="particleCanvas"></canvas><div class="particle-label">MOVE · CONNECT · RESPOND</div></div>
+        <div class="preview-hint">粒子会持续运动并连接近邻；移动鼠标可扰动局部粒子。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">Canvas 2D</span><span class="tech-chip">requestAnimationFrame</span><span class="tech-chip">距离计算</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>完整生产版还需处理 Retina DPR、ResizeObserver、页面不可见时暂停和 prefers-reduced-motion。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="9">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-09.snippet</span><span class="code-lines">21 LINES</span></div><pre class="source-code"><code id="source-9">const ctx = canvas.getContext(&#x27;2d&#x27;);
+const dots = Array.from({length:70}, () =&gt; ({
+  x:Math.random()*w, y:Math.random()*h,
+  vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5
+}));
+function frame(){
+  ctx.clearRect(0,0,w,h);
+  dots.forEach((a,i) =&gt; {
+    a.x += a.vx; a.y += a.vy;
+    if(a.x&lt;0||a.x&gt;w) a.vx *= -1;
+    if(a.y&lt;0||a.y&gt;h) a.vy *= -1;
+    dots.slice(i+1).forEach(b =&gt; {
+      const d = Math.hypot(a.x-b.x,a.y-b.y);
+      if(d &lt; 105){ ctx.globalAlpha=1-d/105;
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke(); }
+    });
+    ctx.globalAlpha=1;ctx.fillRect(a.x,a.y,2,2);
+  });
+  requestAnimationFrame(frame);
+}
+frame();</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>Canvas 绘制粒子与近邻连线，鼠标移动时增加局部吸引感。适合科技产品 Hero 或抽象背景；粒子数量必须按设备性能调整。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>09</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="10" aria-label="鼠标聚光 · Cursor Spotlight">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 10 — 20</div>
+      <h1>鼠标聚光 · Cursor Spotlight</h1>
+      <p class="page-desc">用 CSS radial-gradient 把光斑绑定到鼠标坐标，形成局部高亮。适合暗色卡片、功能展示区域、数据模块。</p>
+    </div>
+    <div class="category-pill">指针交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="10"><div class="spot-stage"><span>FOLLOW THE <em>LIGHT.</em></span></div></div>
+        <div class="preview-hint">移动鼠标，聚光区域会跟随指针移动。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS radial-gradient</span><span class="tech-chip">CSS variables</span><span class="tech-chip">pointermove</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>相较于移动一个巨大的模糊元素，CSS 渐变方案更轻便；注意对比度。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="10">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-10.snippet</span><span class="code-lines">12 LINES</span></div><pre class="source-code"><code id="source-10">.spotlight {
+  background: radial-gradient(
+    circle at var(--x,50%) var(--y,50%),
+    rgba(199,243,107,.18), transparent 28%
+  ), #111719;
+}
+
+spotlight.addEventListener(&#x27;pointermove&#x27;, e =&gt; {
+  const r = spotlight.getBoundingClientRect();
+  spotlight.style.setProperty(&#x27;--x&#x27;, `${e.clientX-r.left}px`);
+  spotlight.style.setProperty(&#x27;--y&#x27;, `${e.clientY-r.top}px`);
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>用 CSS radial-gradient 把光斑绑定到鼠标坐标，形成局部高亮。适合暗色卡片、功能展示区域、数据模块。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>10</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="11" aria-label="按钮水波纹 · Ripple Feedback">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 11 — 20</div>
+      <h1>按钮水波纹 · Ripple Feedback</h1>
+      <p class="page-desc">点击位置生成圆形扩散层，给用户明确的按压反馈。适合按钮、列表项和轻量操作控件。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="11"><button class="ripple-btn" id="rippleButton">点击制造水波纹</button></div>
+        <div class="preview-hint">点击按钮任意位置，水波纹会从点击点扩散。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">Pointer coordinates</span><span class="tech-chip">CSS animation</span><span class="tech-chip">DOM</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>按钮需 position:relative; overflow:hidden；动画结束后移除节点，防止 DOM 累积。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="11">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-11.snippet</span><span class="code-lines">11 LINES</span></div><pre class="source-code"><code id="source-11">button.addEventListener(&#x27;click&#x27;, e =&gt; {
+  const rect = button.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height);
+  const ripple = document.createElement(&#x27;span&#x27;);
+  ripple.className = &#x27;ripple&#x27;;
+  ripple.style.width = ripple.style.height = `${size}px`;
+  ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+  ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+  button.appendChild(ripple);
+  ripple.addEventListener(&#x27;animationend&#x27;, () =&gt; ripple.remove());
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>点击位置生成圆形扩散层，给用户明确的按压反馈。适合按钮、列表项和轻量操作控件。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>11</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="12" aria-label="3D 翻转卡片 · Flip Card">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 12 — 20</div>
+      <h1>3D 翻转卡片 · Flip Card</h1>
+      <p class="page-desc">利用 preserve-3d 与 backface-visibility 制作双面卡片。适合记忆卡、产品信息补充和作品集细节；重要信息不要只藏在翻面后。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="12"><div class="flip-scene"><div class="flip-card" id="flipCard"><div class="flip-face"><div><b>FRONT SIDE</b><small>点击翻转看看</small></div></div><div class="flip-face back"><div><b>BACK SIDE</b><small>内容的另一面</small></div></div></div></div></div>
+        <div class="preview-hint">点击卡片，在正反两面之间进行 3D 翻转。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS 3D transform</span><span class="tech-chip">JavaScript class toggle</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>加上键盘可操作性：让卡片成为 button，或处理 Enter / Space 键。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="12">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-12.snippet</span><span class="code-lines">08 LINES</span></div><pre class="source-code"><code id="source-12">.flip { transform-style:preserve-3d; transition:transform .7s; }
+.flip.is-flipped { transform:rotateY(180deg); }
+.face { position:absolute; inset:0; backface-visibility:hidden; }
+.back { transform:rotateY(180deg); }
+
+flip.addEventListener(&#x27;click&#x27;, () =&gt; {
+  flip.classList.toggle(&#x27;is-flipped&#x27;);
+});</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>利用 preserve-3d 与 backface-visibility 制作双面卡片。适合记忆卡、产品信息补充和作品集细节；重要信息不要只藏在翻面后。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>12</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="13" aria-label="拖拽横向画廊 · Drag Carousel">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 13 — 20</div>
+      <h1>拖拽横向画廊 · Drag Carousel</h1>
+      <p class="page-desc">支持鼠标拖拽、触摸滑动与滚动吸附的横向画廊。适合案例集、产品图组和横向故事模块；移动端优先考虑原生触摸滚动。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="13"><div class="carousel-demo" id="dragCarousel"><div class="slide">01 / FORM</div><div class="slide">02 / COLOR</div><div class="slide">03 / TYPE</div><div class="slide">04 / SPACE</div></div></div>
+        <div class="preview-hint">按住并左右拖动画廊，也可使用触控板横向滚动。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">scroll-snap</span><span class="tech-chip">Pointer Events</span><span class="tech-chip">overflow-x</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>该 Demo 利用原生 overflow + scroll-snap；要支持惯性和键盘，建议补充左右方向键与按钮。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="13">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-13.snippet</span><span class="code-lines">16 LINES</span></div><pre class="source-code"><code id="source-13">.carousel {
+  display:flex; overflow-x:auto; gap:16px;
+  scroll-snap-type:x mandatory;
+}
+.slide { flex:0 0 70%; scroll-snap-align:center; }
+
+let down=false, startX=0, scrollLeft=0;
+carousel.addEventListener(&#x27;pointerdown&#x27;, e =&gt; {
+  down=true; startX=e.clientX; scrollLeft=carousel.scrollLeft;
+  carousel.setPointerCapture(e.pointerId);
+});
+carousel.addEventListener(&#x27;pointermove&#x27;, e =&gt; {
+  if(!down) return;
+  carousel.scrollLeft=scrollLeft-(e.clientX-startX);
+});
+carousel.addEventListener(&#x27;pointerup&#x27;, () =&gt; down=false);</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>支持鼠标拖拽、触摸滑动与滚动吸附的横向画廊。适合案例集、产品图组和横向故事模块；移动端优先考虑原生触摸滚动。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>13</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="14" aria-label="数字递增 · Count Up">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 14 — 20</div>
+      <h1>数字递增 · Count Up</h1>
+      <p class="page-desc">数字从 0 递增到目标值，并在进入视口时启动。适合数据指标、成果数字和信任背书；数字必须真实且不误导。</p>
+    </div>
+    <div class="category-pill">滚动驱动</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="14"><div class="counter-demo"><strong id="countUp">0</strong><small>PROJECTS DELIVERED</small></div></div>
+        <div class="preview-hint">数字会从 0 递增到目标值；进入本页时自动播放。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">requestAnimationFrame</span><span class="tech-chip">IntersectionObserver</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>建议只执行一次；支持小数时可通过 Intl.NumberFormat 设置精度。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="14">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-14.snippet</span><span class="code-lines">11 LINES</span></div><pre class="source-code"><code id="source-14">function countUp(el, target, duration=1400){
+  const start = performance.now();
+  function tick(now){
+    const p = Math.min((now-start)/duration, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.round(target*eased).toLocaleString();
+    if(p&lt;1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+// 在 IntersectionObserver 判断元素进入视口后调用</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>数字从 0 递增到目标值，并在进入视口时启动。适合数据指标、成果数字和信任背书；数字必须真实且不误导。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>14</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="15" aria-label="柔和弹窗 · Modal Transition">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 15 — 20</div>
+      <h1>柔和弹窗 · Modal Transition</h1>
+      <p class="page-desc">遮罩渐显，内容从轻微缩放和位移过渡到正常状态。适合确认操作、重要提示和轻量表单；正式项目优先使用原生 dialog 并管理焦点。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="15"><button class="modal-trigger" id="modalOpen">打开弹窗</button><div class="modal-backdrop" id="modalBackdrop"><div class="modal-box"><h4>One more thing.</h4><p>弹窗从轻微下移与缩小状态过渡到正常位置。点遮罩或关闭即可收起。</p><button class="modal-close" id="modalClose">关闭窗口</button></div></div></div>
+        <div class="preview-hint">点击打开弹窗，也可以点击遮罩或关闭按钮收起。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS transition</span><span class="tech-chip">opacity / transform</span><span class="tech-chip">JavaScript</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>生产环境还需 Escape 关闭、焦点陷阱、打开时锁定背景滚动并将焦点还给触发按钮。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="15">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-15.snippet</span><span class="code-lines">10 LINES</span></div><pre class="source-code"><code id="source-15">.backdrop { opacity:0; visibility:hidden; transition:.25s; }
+.backdrop.open { opacity:1; visibility:visible; }
+.modal { transform:translateY(18px) scale(.96); transition:.3s; }
+.open .modal { transform:none; }
+
+openBtn.onclick = () =&gt; backdrop.classList.add(&#x27;open&#x27;);
+closeBtn.onclick = () =&gt; backdrop.classList.remove(&#x27;open&#x27;);
+backdrop.onclick = e =&gt; {
+  if(e.target === backdrop) backdrop.classList.remove(&#x27;open&#x27;);
+};</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>遮罩渐显，内容从轻微缩放和位移过渡到正常状态。适合确认操作、重要提示和轻量表单；正式项目优先使用原生 dialog 并管理焦点。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>15</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="16" aria-label="轻提示 · Toast Notification">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 16 — 20</div>
+      <h1>轻提示 · Toast Notification</h1>
+      <p class="page-desc">短暂出现后自动消失的轻量通知。适合复制成功、保存成功等非阻断反馈；错误和关键决策不能只用一闪而过的 Toast。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="16"><div class="toast-area"><button class="toast-btn" id="toastButton">显示已保存提示</button></div><div class="toast" id="toast">✓ 已保存，状态更新成功</div></div>
+        <div class="preview-hint">点击按钮触发 Toast，短暂显示后自动消失。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS transition</span><span class="tech-chip">JavaScript</span><span class="tech-chip">setTimeout</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>无障碍提示可给 toast 加 role=&quot;status&quot; / aria-live=&quot;polite&quot;。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="16">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-16.snippet</span><span class="code-lines">09 LINES</span></div><pre class="source-code"><code id="source-16">function showToast(message){
+  toast.textContent = message;
+  toast.classList.add(&#x27;show&#x27;);
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() =&gt; {
+    toast.classList.remove(&#x27;show&#x27;);
+  }, 2400);
+}
+button.addEventListener(&#x27;click&#x27;, () =&gt; showToast(&#x27;Saved successfully&#x27;));</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>短暂出现后自动消失的轻量通知。适合复制成功、保存成功等非阻断反馈；错误和关键决策不能只用一闪而过的 Toast。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>16</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="17" aria-label="骨架屏闪光 · Skeleton Shimmer">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 17 — 20</div>
+      <h1>骨架屏闪光 · Skeleton Shimmer</h1>
+      <p class="page-desc">在真实内容加载前，用闪光占位块预告布局，减少页面跳动的感知。适合图片卡片、列表、Dashboard；骨架形状要接近真实内容结构。</p>
+    </div>
+    <div class="category-pill">CSS 动画</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="17"><div class="skeleton-card"><div class="sk image"></div><div class="sk line"></div><div class="sk line"></div><div class="sk line short"></div></div></div>
+        <div class="preview-hint">观察骨架卡片上的渐变高光循环移动。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS gradient</span><span class="tech-chip">background-position</span><span class="tech-chip">keyframes</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>加载完成后应替换成实际内容；避免用 Skeleton 无限循环掩盖加载失败。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="17">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-17.snippet</span><span class="code-lines">08 LINES</span></div><pre class="source-code"><code id="source-17">.skeleton {
+  background:linear-gradient(90deg,
+    #222d2e 25%, #354343 40%, #222d2e 60%);
+  background-size:300% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:6px;
+}
+@keyframes shimmer { to { background-position:-150% 0; } }</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>在真实内容加载前，用闪光占位块预告布局，减少页面跳动的感知。适合图片卡片、列表、Dashboard；骨架形状要接近真实内容结构。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>17</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="18" aria-label="平滑手风琴 · Accordion">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 18 — 20</div>
+      <h1>平滑手风琴 · Accordion</h1>
+      <p class="page-desc">用状态切换展开内容。适合 FAQ、设置面板和分组信息；每次只展开一个可以让长内容更清爽。</p>
+    </div>
+    <div class="category-pill">状态交互</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="18"><div class="accordion"><div class="acc-item open"><div class="acc-head">什么时候用 CSS 动效？<b>＋</b></div><div class="acc-body">淡入、位移、颜色变化、简单循环等轻量效果，优先使用 CSS。</div></div><div class="acc-item"><div class="acc-head">什么时候需要 JS？<b>＋</b></div><div class="acc-body">当动画由滚动、鼠标、状态、数据或复杂时间线驱动时，再使用 JavaScript。</div></div><div class="acc-item"><div class="acc-head">什么时候引入动画库？<b>＋</b></div><div class="acc-body">多个元素需要编排、拖拽、弹簧、复杂路径或可复用时间线时，再考虑动画库。</div></div></div></div>
+        <div class="preview-hint">点击问题标题，展开或收起对应答案。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS max-height</span><span class="tech-chip">JavaScript classList</span><span class="tech-chip">ARIA</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>更严谨的实现可读取 scrollHeight 设置高度，避免内容长度超过 max-height；按钮应带 aria-expanded。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="18">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-18.snippet</span><span class="code-lines">08 LINES</span></div><pre class="source-code"><code id="source-18">items.forEach(item =&gt; {
+  item.querySelector(&#x27;.head&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+    item.classList.toggle(&#x27;open&#x27;);
+  });
+});
+
+.body { max-height:0; overflow:hidden; transition:max-height .35s ease; }
+.item.open .body { max-height:240px; }</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>用状态切换展开内容。适合 FAQ、设置面板和分组信息；每次只展开一个可以让长内容更清爽。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>18</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="19" aria-label="轨道加载器 · Orbit Loader">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 19 — 20</div>
+      <h1>轨道加载器 · Orbit Loader</h1>
+      <p class="page-desc">轨道、圆点和旋转形成简洁的加载状态。适合按钮提交、短暂任务和局部数据刷新；明确告知用户正在做什么。</p>
+    </div>
+    <div class="category-pill">CSS 动画</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="19"><div class="loader-set"><div class="orbit"></div><div class="loader-text">PROCESSING<br/>PLEASE WAIT</div></div></div>
+        <div class="preview-hint">轨道加载器持续旋转，表现任务进行中的状态。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">CSS border</span><span class="tech-chip">pseudo elements</span><span class="tech-chip">keyframes</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>动画持续时长应与真实任务状态一致；完成后及时切换为成功、失败或结果内容。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="19">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-19.snippet</span><span class="code-lines">11 LINES</span></div><pre class="source-code"><code id="source-19">.orbit {
+  width:56px; height:56px; border:1px solid #5d7048;
+  border-radius:50%; position:relative;
+  animation:spin 2s linear infinite;
+}
+.orbit::before {
+  content:&quot;&quot;; position:absolute; top:0; left:24px;
+  width:8px; height:8px; border-radius:50%;
+  background:#c7f36b;
+}
+@keyframes spin { to { transform:rotate(360deg); } }</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>轨道、圆点和旋转形成简洁的加载状态。适合按钮提交、短暂任务和局部数据刷新；明确告知用户正在做什么。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>19</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+<section class="page effect-page" data-page="20" aria-label="阅读进度条 · Scroll Progress">
+  <header class="page-head">
+    <div class="page-title-group">
+      <div class="page-eyebrow">MOTION FIELD GUIDE <span>/</span> 20 — 20</div>
+      <h1>阅读进度条 · Scroll Progress</h1>
+      <p class="page-desc">通过页面滚动距离计算阅读进度，适合长篇文章、案例报告和文档站。细线既提供反馈，也提示用户内容长度。</p>
+    </div>
+    <div class="category-pill">滚动驱动</div>
+  </header>
+  <main class="page-body">
+    <section class="visual-column">
+      <div class="column-label"><span>LIVE PREVIEW</span><span class="live-indicator"><i></i> 可交互演示</span></div>
+      <div class="preview-frame">
+        <div class="preview-top"><span>INTERACTIVE CANVAS</span><span>01 / DEMO</span></div>
+        <div class="stage" data-effect="20">
+<div class="reader-demo">
+  <div class="reader-top">
+    <div class="reader-topline"><span>FIELD NOTES / LONG READ</span><strong><b id="readerPct">0</b>%</strong></div>
+    <div class="reader-track"><i id="readerBar"></i></div>
+  </div>
+  <div class="reader-scroll" id="readerScroll">
+    <p class="reader-kicker">DESIGN JOURNAL · 08 MIN READ</p>
+    <h3>让阅读拥有方向感。</h3>
+    <p>长篇内容需要给读者一个轻量的定位线索。阅读进度条不应该抢走正文的注意力，而应像书页边缘的一条细线，悄悄告诉读者：你已经走过了多远。</p>
+    <p>当页面内容较长时，用户常常无法判断剩余篇幅。顶部细线随着滚动逐渐延展，能够提供连续、低干扰的反馈，也让回读和定位变得更直观。</p>
+    <p>进度的计算应基于可滚动总高度，而不是简单累积滚动距离。窗口尺寸改变、动态内容加载，以及图片延迟出现，都可能改变页面总高度。</p>
+    <p>为了避免滚动事件触发过于频繁，可以使用 requestAnimationFrame 合并更新，并为监听器设置 passive。这样浏览器能够更顺畅地处理滚动输入。</p>
+    <p>请继续向下滚动，观察顶端的细线从左向右推进。真实项目中，它适合长文、案例报告、文档站和专题故事页面。</p>
+    <p>值得注意的是，进度条只是辅助提示，不应成为内容导航的唯一方式。章节目录、清晰的标题层级和返回顶部入口，仍然是长内容体验的重要组成部分。</p>
+    <p>当读者向上滚动时，进度条也应相应回退，而不是只增不减。用户可能会回看前文、确认信息，稳定的双向反馈会让页面行为更符合直觉。</p>
+    <p>如果正文中包含动态加载的内容，建议在内容变化后重新计算最大滚动距离。图片应预留宽高，避免加载完成时页面高度突然变化，导致阅读位置和进度百分比跳动。</p>
+    <p>移动端的可视区域会受到浏览器工具栏影响，布局高度可能随滚动发生变化。实现时应优先使用浏览器提供的视口尺寸，并在 resize 时重新计算进度。</p>
+    <p>如果页面采用多个独立滚动容器，则每个容器都应拥有自己的进度状态，不能直接把整个窗口的 scrollY 当作它的阅读位置。</p>
+    <p>最后，细节也要照顾无障碍需求。进度信息可以提供可读文本，例如“已阅读 65%”，而不只是依赖颜色或一条视觉线段表达状态。</p>
+  </div>
+</div></div>
+        <div class="preview-hint">在右侧阅读区域内滚动，顶部细线会同步显示阅读进度。</div>
+      </div>
+      <div class="tech-row"><span class="tech-label">CORE TECH</span><span class="tech-chip">scroll event</span><span class="tech-chip">requestAnimationFrame</span><span class="tech-chip">CSS width</span></div>
+      <div class="principle-note"><span class="note-icon">✳</span><div><b>实现要点</b><p>用 requestAnimationFrame 合并高频滚动更新；事件监听器设置 passive:true。</p></div></div>
+    </section>
+    <section class="code-column">
+      <div class="code-head">
+        <div><div class="column-label"><span>IMPLEMENTATION</span><span class="code-language">HTML / CSS / JS</span></div><h2>核心源码</h2></div>
+        <button class="copy-btn" type="button" data-copy="20">复制源码 <span>↗</span></button>
+      </div>
+      <div class="code-shell"><div class="code-toolbar"><div class="window-dots"><i></i><i></i><i></i></div><span>effect-20.snippet</span><span class="code-lines">11 LINES</span></div><pre class="source-code"><code id="source-20">let ticking = false;
+window.addEventListener(&#x27;scroll&#x27;, () =&gt; {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() =&gt; {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const pct = max &gt; 0 ? scrollY / max * 100 : 0;
+    progress.style.width = `${pct}%`;
+    ticking = false;
+  });
+}, { passive:true });</code></pre></div>
+      <div class="usage-card"><div class="usage-label">WHERE IT SHINES</div><p>通过页面滚动距离计算阅读进度，适合长篇文章、案例报告和文档站。细线既提供反馈，也提示用户内容长度。</p></div>
+    </section>
+  </main>
+  <footer class="page-foot"><span><b>20</b> / 20 EFFECTS</span><span>HTML · CSS · JAVASCRIPT · FRONT-END LIBRARIES</span><span>FIELD NOTES / DIGITAL CRAFT</span></footer>
+</section>
+  <div class="deck-controls" aria-label="演示文稿翻页控制">
+    <button class="nav-trigger" id="navTrigger" type="button">目录 <span>⌃</span></button>
+    <button class="replay-btn" id="replayBtn" type="button" aria-label="重新播放当前页动效"><span class="replay-icon" aria-hidden="true">↻</span>重播动效</button>
+    <button class="nav-btn" id="prevBtn" type="button" aria-label="上一页">←</button>
+    <span class="nav-counter" id="navCounter">01 / 21</span>
+    <button class="nav-btn" id="nextBtn" type="button" aria-label="下一页">→</button>
+  </div>
+  <div class="nav-panel" id="navPanel"><div class="nav-panel-head">JUMP TO / 跳转到页面</div><div class="nav-list" id="navList"></div><div class="nav-hint">键盘方向键 ← → 也可翻页</div></div>
+  <div class="deck-progress"><i id="deckProgress"></i></div>
+</div>
+</div>
+<script>
+(() => {
+  const pages = [...document.querySelectorAll('.page')];
+  const total = pages.length;
+  let current = 0;
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  const counter = document.getElementById('navCounter');
+  const progress = document.getElementById('deckProgress');
+  const navPanel = document.getElementById('navPanel');
+  const navList = document.getElementById('navList');
+  const navTrigger = document.getElementById('navTrigger');
+  const replayBtn = document.getElementById('replayBtn');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stageTemplates = new WeakMap();
+  const stageTimers = new WeakMap();
+  let countUpRAF = 0;
+  let particleRAF = 0, particleCleanup = null;
+  document.querySelectorAll('.stage').forEach(stage => stageTemplates.set(stage, stage.innerHTML));
+
+  const effectNames = ["磁吸按钮 · Magnetic CTA", "文字错落揭示 · Stagger Reveal", "流动极光背景 · Aurora", "3D 倾斜卡片 · Tilt Card", "无缝循环跑马灯 · Marquee", "横向进度条 · Scroll Reveal", "多层视差场景 · Parallax", "SVG 路径描边 · Line Draw", "粒子连线背景 · Particle Network", "鼠标聚光 · Cursor Spotlight", "按钮水波纹 · Ripple Feedback", "3D 翻转卡片 · Flip Card", "拖拽横向画廊 · Drag Carousel", "数字递增 · Count Up", "柔和弹窗 · Modal Transition", "轻提示 · Toast Notification", "骨架屏闪光 · Skeleton Shimmer", "平滑手风琴 · Accordion", "轨道加载器 · Orbit Loader", "阅读进度条 · Scroll Progress"];
+  const navNames = ['封面', ...effectNames];
+  navNames.forEach((name, idx) => {
+    const b = document.createElement('button');
+    b.className = 'nav-item' + (idx === 0 ? ' active' : '');
+    b.innerHTML = `<span>${String(idx).padStart(2,'0')}</span><b>${name}</b>`;
+    b.addEventListener('click', () => { go(idx); navPanel.classList.remove('open'); });
+    navList.appendChild(b);
+  });
+
+  function activatePage(index) {
+    const page = pages[index];
+    if (!page) return;
+    const reveal = page.querySelector('#scrollDemo');
+    if (reveal) {
+      reveal.classList.remove('is-visible');
+      requestAnimationFrame(() => requestAnimationFrame(() => reveal.classList.add('is-visible')));
+    }
+    const words = page.querySelectorAll('.reveal-word');
+    words.forEach((word) => {
+      word.style.animation = 'none';
+      void word.offsetWidth;
+      word.style.animation = '';
+    });
+    const count = page.querySelector('#countUp');
+    if (count) runCountUp(count);
+    if (page.querySelector('#particleCanvas')) startParticles(page.querySelector('#particleCanvas'));
+  }
+
+  function stopPage(index) {
+    const canvas = pages[index]?.querySelector('#particleCanvas');
+    if (canvas && particleRAF) { cancelAnimationFrame(particleRAF); particleRAF = 0; }
+    if (canvas && particleCleanup) { particleCleanup(); particleCleanup = null; }
+  }
+
+  function go(index) {
+    index = Math.max(0, Math.min(total - 1, index));
+    if (index === current && pages[current].classList.contains('active')) return;
+    stopPage(current);
+    pages[current].classList.remove('active');
+    current = index;
+    pages[current].classList.add('active');
+    activatePage(current);
+    prev.disabled = current === 0;
+    next.disabled = current === total - 1;
+    counter.textContent = `${String(current + 1).padStart(2,'0')} / ${String(total).padStart(2,'0')}`;
+    progress.style.width = `${(current + 1) / total * 100}%`;
+    [...navList.children].forEach((b, i) => b.classList.toggle('active', i === current));
+  }
+  function clearStageTimers(stage) {
+    (stageTimers.get(stage) || []).forEach(clearTimeout);
+    stageTimers.delete(stage);
+  }
+
+  function remountCurrentPreview(page) {
+    if (!page) return;
+    const stage = page.querySelector('.stage');
+    if (!stage) {
+      // The cover has no demo stage; replace only its animated artwork, not the slide.
+      const coverArt = page.querySelector('.cover-art');
+      if (coverArt) coverArt.replaceWith(coverArt.cloneNode(true));
+      return;
+    }
+
+    // Dispose the old live instance; the slide itself, page number, code and controls stay mounted.
+    if (stage.querySelector('#particleCanvas')) {
+      if (particleRAF) { cancelAnimationFrame(particleRAF); particleRAF = 0; }
+      if (particleCleanup) { particleCleanup(); particleCleanup = null; }
+    }
+    if (stage.querySelector('#countUp') && countUpRAF) {
+      cancelAnimationFrame(countUpRAF);
+      countUpRAF = 0;
+    }
+    clearStageTimers(stage);
+
+    // Mount pristine markup captured before any interaction or animation ran.
+    const initialMarkup = stageTemplates.get(stage);
+    if (typeof initialMarkup === 'string') stage.innerHTML = initialMarkup;
+    stage.scrollTop = 0;
+    stage.querySelectorAll('*').forEach(el => { el.scrollTop = 0; el.scrollLeft = 0; });
+
+    // A fresh DOM tree restarts CSS keyframes from frame zero. Rebind its JS interactions.
+    initStageInteractions(stage);
+    void stage.offsetWidth;
+    activatePage(current);
+  }
+
+  function replayCurrent() {
+    const page = pages[current];
+    if (!page) return;
+    remountCurrentPreview(page);
+
+    const oldLabel = replayBtn.innerHTML;
+    replayBtn.innerHTML = '<span class="replay-icon" aria-hidden="true">↻</span>已重播 ✓';
+    window.setTimeout(() => { replayBtn.innerHTML = oldLabel; }, 1100);
+  }
+
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  replayBtn.addEventListener('click', replayCurrent);
+  navTrigger.addEventListener('click', () => navPanel.classList.toggle('open'));
+  document.addEventListener('pointerdown', (e) => { if (!navPanel.contains(e.target) && !navTrigger.contains(e.target)) navPanel.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(total - 1);
+    if (e.key === 'Escape') navPanel.classList.remove('open');
+  });
+  let touchX = null;
+  document.getElementById('deck').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+  document.getElementById('deck').addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const delta = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(delta) > 65) go(current + (delta < 0 ? 1 : -1));
+    touchX = null;
+  }, {passive:true});
+
+  // Copy the exact source snippet associated with the current effect.
+  document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', async () => {
+    const code = document.getElementById('source-' + btn.dataset.copy)?.innerText || '';
+    const original = btn.innerHTML;
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch (err) {
+      const area = document.createElement('textarea');
+      area.value = code; document.body.appendChild(area); area.select();
+      document.execCommand('copy'); area.remove();
+    }
+    btn.innerHTML = '已复制 ✓';
+    setTimeout(() => btn.innerHTML = original, 1400);
+  }));
+
+  // Rebind all interactive behaviors after a preview stage is re-mounted.
+  function initStageInteractions(stage) {
+    if (!stage) return;
+    stage.querySelectorAll('.magnetic').forEach(btn => {
+      btn.addEventListener('pointermove', e => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left - r.width / 2;
+        const y = e.clientY - r.top - r.height / 2;
+        btn.style.transform = `translate(${x * .18}px,${y * .22}px)`;
+      });
+      btn.addEventListener('pointerleave', () => btn.style.transform = 'translate(0,0)');
+    });
+
+    stage.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform = `rotateX(${-y*13}deg) rotateY(${x*15}deg)`;
+        card.style.setProperty('--mx', `${(x+.5)*100}%`);
+        card.style.setProperty('--my', `${(y+.5)*100}%`);
+      });
+      card.addEventListener('pointerleave', () => card.style.transform = 'rotateX(0) rotateY(0)');
+    });
+
+    stage.querySelectorAll('.parallax-scene').forEach(scene => {
+      const layers = scene.querySelectorAll('.mountain');
+      scene.addEventListener('pointermove', e => {
+        const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        if(layers[0]) layers[0].style.transform=`translate(${x*-16}px,${y*-8}px)`;
+        if(layers[1]) layers[1].style.transform=`translate(${x*-30}px,${y*-14}px)`;
+      });
+    });
+
+    stage.querySelectorAll('.spot-stage').forEach(el => el.addEventListener('pointermove', e => {
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--x',`${e.clientX-r.left}px`);
+      el.style.setProperty('--y',`${e.clientY-r.top}px`);
+    }));
+
+    stage.querySelectorAll('.ripple-btn').forEach(btn => btn.addEventListener('click', e => {
+      const r=btn.getBoundingClientRect(),size=Math.max(r.width,r.height),dot=document.createElement('span');
+      dot.className='ripple';dot.style.width=dot.style.height=size+'px';
+      dot.style.left=(e.clientX-r.left-size/2)+'px';dot.style.top=(e.clientY-r.top-size/2)+'px';
+      btn.appendChild(dot);dot.addEventListener('animationend',()=>dot.remove());
+    }));
+
+    stage.querySelectorAll('.flip-card').forEach(card => card.addEventListener('click',()=>card.classList.toggle('flipped')));
+
+    stage.querySelectorAll('.carousel-demo').forEach(el => {
+      let down=false,startX=0,startScroll=0;
+      el.addEventListener('dragstart', e => e.preventDefault());
+      el.addEventListener('selectstart', e => e.preventDefault());
+      el.addEventListener('pointerdown', e => {
+        down=true;startX=e.clientX;startScroll=el.scrollLeft;
+        el.classList.add('is-dragging');
+        if (e.pointerType === 'mouse') {
+          e.preventDefault();
+          window.getSelection?.().removeAllRanges();
+        }
+        el.setPointerCapture(e.pointerId);
+      });
+      el.addEventListener('pointermove', e => {
+        if(!down)return;
+        if (e.pointerType === 'mouse') e.preventDefault();
+        el.scrollLeft=startScroll-(e.clientX-startX);
+      });
+      const release = () => { down=false;el.classList.remove('is-dragging'); };
+      ['pointerup','pointercancel','lostpointercapture'].forEach(type=>el.addEventListener(type,release));
+    });
+
+    stage.querySelectorAll('.modal-backdrop').forEach(modal => {
+      const open=stage.querySelector('#modalOpen'), close=stage.querySelector('#modalClose');
+      open?.addEventListener('click',()=>modal.classList.add('open'));
+      close?.addEventListener('click',()=>modal.classList.remove('open'));
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open');});
+    });
+
+    stage.querySelectorAll('.toast-area').forEach(area => {
+      const toast=stage.querySelector('.toast'), button=area.querySelector('.toast-btn');
+      button?.addEventListener('click',()=>{
+        toast.classList.add('show');
+        const timers=stageTimers.get(stage) || [];
+        timers.forEach(clearTimeout);
+        const timer=setTimeout(()=>toast.classList.remove('show'),2300);
+        stageTimers.set(stage,[timer]);
+      });
+    });
+
+    stage.querySelectorAll('.acc-item .acc-head').forEach(head=>head.addEventListener('click',()=>head.parentElement.classList.toggle('open')));
+
+    stage.querySelectorAll('.reader-scroll').forEach(el => {
+      const page=el.closest('.effect-page'), bar=page?.querySelector('#readerBar'), pct=page?.querySelector('#readerPct');
+      const update=()=>{
+        const max=el.scrollHeight-el.clientHeight,p=max>0?el.scrollTop/max*100:0;
+        if(bar) bar.style.width=p+'%';
+        if(pct) pct.textContent=Math.round(p);
+      };
+      el.addEventListener('scroll',update,{passive:true});
+      update();
+    });
+  }
+
+  // Counter animation (cancel the previous run so repeated replay clicks never race).
+  function runCountUp(el) {
+    if (countUpRAF) cancelAnimationFrame(countUpRAF);
+    const target=2480,start=performance.now(),duration=1500;
+    el.textContent='0';
+    function tick(now) {
+      const p=Math.min((now-start)/duration,1),ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(target*ease).toLocaleString();
+      if(p<1) countUpRAF=requestAnimationFrame(tick); else countUpRAF=0;
+    }
+    if (!reduceMotion) countUpRAF=requestAnimationFrame(tick); else el.textContent=target.toLocaleString();
+  }
+
+  // Escape closes the currently mounted modal (including after a replay remount).
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m=>m.classList.remove('open'));
+  });
+
+  // Canvas particle network: start only when its slide is active.
+  function startParticles(canvas) {
+    if (particleRAF) cancelAnimationFrame(particleRAF);
+    if (particleCleanup) particleCleanup();
+    const ctx=canvas.getContext('2d'); if(!ctx) return;
+    const stage=canvas.parentElement;let w=0,h=0,dpr=1,dots=[];const pointer={x:-999,y:-999};
+    function resize() {
+      const r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+      dpr=Math.min(window.devicePixelRatio||1,2);w=r.width;h=r.height;
+      canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      const count=Math.max(24,Math.min(62,Math.floor(w/8)));
+      dots=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.38,vy:(Math.random()-.5)*.38}));
+    }
+    const move=e=>{const r=stage.getBoundingClientRect();pointer.x=e.clientX-r.left;pointer.y=e.clientY-r.top;};
+    const leave=()=>{pointer.x=-999;pointer.y=-999;};
+    stage.addEventListener('pointermove',move);stage.addEventListener('pointerleave',leave);
+    const ro=new ResizeObserver(resize);ro.observe(stage);resize();
+    function frame() {
+      ctx.clearRect(0,0,w,h);
+      for(let i=0;i<dots.length;i++) {
+        const a=dots[i];a.x+=a.vx;a.y+=a.vy;
+        if(a.x<0||a.x>w)a.vx*=-1;if(a.y<0||a.y>h)a.vy*=-1;
+        const dx=pointer.x-a.x,dy=pointer.y-a.y,dist=Math.hypot(dx,dy);if(dist<95){a.x-=dx*.0015;a.y-=dy*.0015;}
+        ctx.fillStyle='rgba(199,243,107,.85)';ctx.fillRect(a.x,a.y,2,2);
+        for(let j=i+1;j<dots.length;j++){const b=dots[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<94){ctx.strokeStyle=`rgba(167,204,139,${(1-d/94)*.34})`;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+      }
+      particleRAF=requestAnimationFrame(frame);
+    }
+    if(!reduceMotion) frame();
+    particleCleanup=()=>{ro.disconnect();stage.removeEventListener('pointermove',move);stage.removeEventListener('pointerleave',leave);};
+  }
+
+  // Bind the first live instances once; replay rebuilds and rebinds only the active preview.
+  document.querySelectorAll('.stage').forEach(initStageInteractions);
+
+  // Start with the cover. Disable previous navigation until the user advances.
+  prev.disabled = true;
+  next.disabled = false;
+  counter.textContent = `01 / ${String(total).padStart(2,'0')}`;
+  progress.style.width = `${100/total}%`;
+  activatePage(0);
+})();
+</script>
+</body>
+</html>
