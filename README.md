@@ -16,6 +16,7 @@
 ```text
 3ai-knowledge-base/
 └── enhance-aesthetic-appreciation/   # 提升 vibe coding 审美的内容
+    ├── 18-Interactive-Web-Animations.html               # 18 个网页动效 · Three.js / p5.js / D3.js 演示文稿
     └── 20-types-of-webpage-animations.html              # 20 种网页动效 · 交互式演示文稿
 ```
 
@@ -50,6 +51,29 @@
 
 这 20 个动效被归为 5 类：**CSS 动画**、**SVG / Canvas**、**指针交互**、**滚动驱动**、**状态交互**。
 
+#### 18个可交互网页动效精选 · Interactive Web Animations
+
+同样是一个**单文件**的交互式演示文稿，基于 **Three.js / p5.js / D3.js** 三大库，每页一个可交互效果，左侧实时预览、右侧说明与源码：
+
+- **实时预览（Live Preview）**：内嵌沙箱页面，鼠标移动 / 点击 / 拖拽即可体验，可点「重播动效」重新触发入场
+- **实现机制与调参方向**：说明用到的 API 与可以调整的参数
+- **核心源码**：可直接复制使用的精简代码
+
+页面按 **16:9 横屏** 设计，支持键盘 `←` / `→`（以及 `PageUp` / `PageDown` / 空格）翻页，移动端可左右滑动切换。
+
+**包含的 18 个动效（6 / 6 / 6 分布）：**
+
+| # | Three.js · 空间动效 | # | p5.js · 生成艺术 | # | D3.js · 数据可视化 |
+|---|---------------------|---|------------------|---|--------------------|
+| 1 | 星尘粒子 · 3D Hero | 7 | 流场线条 · Generative Flow | 13 | 交错柱状图 · Staggered Bars |
+| 2 | 动态波面 · Kinetic Wave | 8 | 星群网络 · Constellation | 14 | 力导向网络 · Force Graph |
+| 3 | 轨道装置 · Orbital Object | 9 | 地形等高线 · Topographic Waves | 15 | 路径绘制 · Animated Line Chart |
+| 4 | 点击爆散 · Particle Burst | 10 | 水波涟漪 · Click Ripples | 16 | 环形指标 · Radial Gauge |
+| 5 | 悬浮卡片 · 3D Tilt | 11 | 萤火粒子 · Firefly Field | 17 | 气泡聚合 · Bubble Pack |
+| 6 | 无限光环隧道 · Ring Tunnel | 12 | 径向波形 · Radial Pulse | 18 | 旭日层级 · Interactive Sunburst |
+
+> 说明：该演示的预览页面通过 CDN 加载 Three.js / p5.js / D3.js，首次打开某页需要联网；主演示文稿本身仍是单文件，无需构建。
+
 ### 如何使用
 
 1. 克隆仓库或直接下载：
@@ -58,13 +82,15 @@
    git clone https://github.com/xiaolongxia291/ai-knowledge-base.git
    ```
 
-2. 在文件管理器中**双击** `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html`，用任意现代浏览器打开即可放映，无需安装任何依赖或启动服务。
+2. 在文件管理器中**双击**对应 HTML 文件，用任意现代浏览器打开即可放映，无需安装任何依赖或启动服务：
+   - `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html`
+   - `enhance-aesthetic-appreciation/18-Interactive-Web-Animations.html`
 3. 用键盘 `←` / `→` 翻页，页面上的演示可以随意交互。
 
 
 ### 说明
 
-- 所有示例均为纯 HTML / CSS / JavaScript（部分使用 SVG 与 Canvas），无第三方框架依赖，便于理解和移植。
+- 所有示例均为纯 HTML / CSS / JavaScript 实现（部分使用 SVG 与 Canvas）；`18-Interactive-Web-Animations.html` 的预览通过 CDN 引入 Three.js / p5.js / D3.js，无需构建，但首次加载需要联网。
 - 文中对动效「适合 / 不适合」用在哪里给出了建议，实际项目请结合无障碍（可访问性）与性能一并考虑。
 
 ### 交流与反馈
@@ -85,6 +111,7 @@ A collection of notes, demos, and tools I put together while learning AI knowled
 ```text
 3ai-knowledge-base/
 └── enhance-aesthetic-appreciation/   # Content that levels up your vibe-coding taste
+    ├── 18-Interactive-Web-Animations.html               # 18 web animations · Three.js / p5.js / D3.js deck
     └── 20-types-of-webpage-animations.html              # 20 web motion effects · interactive deck
 ```
 
@@ -119,6 +146,29 @@ Designed for a **16:9 landscape** screen; use `←` / `→` to page through.
 
 They are grouped into 5 categories: **CSS Animation**, **SVG / Canvas**, **Pointer Interaction**, **Scroll-driven**, and **State Interaction**.
 
+#### 18 Interactive Web Animations · Three.js / p5.js / D3.js
+
+A single-file interactive deck built on **Three.js, p5.js and D3.js** — one live effect per slide, with a sandboxed preview on the left and notes plus source code on the right:
+
+- **Live preview** — a sandboxed page inside the deck; hover, click or drag to feel the effect, or hit “Replay” to re-trigger the entrance
+- **Mechanism & tuning** — the APIs involved and the parameters worth tweaking
+- **Core source code** — trimmed, ready-to-paste code
+
+Designed for a **16:9 landscape** screen; page with `←` / `→` (also `PageUp` / `PageDown` / `Space`), or swipe left/right on mobile.
+
+**The 18 effects (6 / 6 / 6):**
+
+| # | Three.js · Spatial | # | p5.js · Generative | # | D3.js · Data Viz |
+|---|--------------------|---|--------------------|---|------------------|
+| 1 | 3D Starfield Hero | 7 | Generative Flow Field | 13 | Staggered Bars |
+| 2 | Kinetic Wave Mesh | 8 | Interactive Constellation | 14 | Force Graph |
+| 3 | Orbital Object | 9 | Topographic Waves | 15 | Animated Line Chart |
+| 4 | Particle Burst | 10 | Click Ripples | 16 | Radial Gauge |
+| 5 | 3D Tilt Card | 11 | Firefly Field | 17 | Bubble Pack |
+| 6 | Ring Tunnel | 12 | Radial Pulse | 18 | Interactive Sunburst |
+
+> Note: the preview iframes load Three.js / p5.js / D3.js from a CDN, so the first open of each slide needs a network connection. The deck itself is still a single file with no build step.
+
 ### How to use
 
 1. Clone the repo or download it:
@@ -127,14 +177,16 @@ They are grouped into 5 categories: **CSS Animation**, **SVG / Canvas**, **Point
    git clone https://github.com/xiaolongxia291/ai-knowledge-base.git
    ```
 
-2. **Double-click** `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html` to open it in any modern browser. No installation or server required.
+2. **Double-click** one of the HTML files to open it in any modern browser. No installation or server required:
+   - `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html`
+   - `enhance-aesthetic-appreciation/18-Interactive-Web-Animations.html`
 3. Use `←` / `→` to page through, and interact with the demos freely.
 
 > Tip: for a local preview server, avoid the ports `3001` / `5173` already in use on some machines — e.g. `python -m http.server 8080`.
 
 ### Notes
 
-- All examples are plain HTML / CSS / JavaScript (with some SVG and Canvas), with no third-party framework dependencies, so they are easy to read and port.
+- All examples are plain HTML / CSS / JavaScript (with some SVG and Canvas). The previews in `18-Interactive-Web-Animations.html` pull Three.js / p5.js / D3.js from a CDN — no build step, but the first load needs a network connection.
 - Each effect includes suggestions on where it fits — and where it doesn't. Always weigh accessibility and performance in production.
 
 ### Feedback
