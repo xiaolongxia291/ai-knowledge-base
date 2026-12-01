@@ -17,7 +17,8 @@
 3ai-knowledge-base/
 └── enhance-aesthetic-appreciation/   # 提升 vibe coding 审美的内容
     ├── 18-Interactive-Web-Animations.html               # 18 个网页动效 · Three.js / p5.js / D3.js 演示文稿
-    └── 20-types-of-webpage-animations.html              # 20 种网页动效 · 交互式演示文稿
+    ├── 20-types-of-webpage-animations.html              # 20 种网页动效 · 交互式演示文稿
+    └── color_atlas_12_palettes_portrait.html            # 12 组网页配色 · Color Atlas 竖屏演示文稿
 ```
 
 ### enhance-aesthetic-appreciation —— 提升 vibe coding 审美
@@ -74,6 +75,29 @@
 
 > 说明：该演示的预览页面通过 CDN 加载 Three.js / p5.js / D3.js，首次打开某页需要联网；主演示文稿本身仍是单文件，无需构建。
 
+#### 12组网页配色 · Color Atlas
+
+一个**单文件**的竖屏（**3:4**）交互式配色参考手册，聚焦「提升 vibe coding 审美」中的**色彩**一环。每页是一个完整的配色方案，含：
+
+- **示例配色板**：5 色组合，标注色彩名称与 HEX 色值（示例色板，非案例官方取色）
+- **视觉参考案例**：真实网页/设计作品截图与来源链接，方便对照临摹
+- **推荐场景与配色比例**：适合的行业/产品类型，以及主色、辅色、强调色的用量比例与使用建议
+
+页面按 **3:4 竖屏**设计，支持键盘 `←` / `→`（以及 `PageUp` / `PageDown` / 空格）翻页，移动端可左右滑动切换；并适配 `prefers-reduced-motion`。
+
+**包含的 12 组配色（每页一个色系）：**
+
+| # | 配色 | 色系 | # | 配色 | 色系 |
+|---|------|------|---|------|------|
+| 1 | 暖调中性 | 极简与中性 | 7 | 胶片年代 | 复古与怀旧 |
+| 2 | 午夜量子 | 科技与未来感 | 8 | 包豪斯原色 | 编辑与艺术 |
+| 3 | 森林苔原 | 自然与大地 | 9 | 深海商务 | 商务与专业 |
+| 4 | 晨雾马卡龙 | 清新与轻盈 | 10 | 紫夜沉浸 | 暗黑与沉浸式 |
+| 5 | 黑金典藏 | 高级与奢华 | 11 | 青金东方 | 东方与文化 |
+| 6 | 多巴胺爆发 | 活力与高饱和 | 12 | 极光渐变 | 渐变与色彩实验 |
+
+> 说明：每页的「视觉参考」图片链接自外部图源，需联网加载；图片失效时会自动降级为文字说明，并可点击来源链接查看原作品。
+
 ### 如何使用
 
 1. 克隆仓库或直接下载：
@@ -85,12 +109,13 @@
 2. 在文件管理器中**双击**对应 HTML 文件，用任意现代浏览器打开即可放映，无需安装任何依赖或启动服务：
    - `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html`
    - `enhance-aesthetic-appreciation/18-Interactive-Web-Animations.html`
+   - `enhance-aesthetic-appreciation/color_atlas_12_palettes_portrait.html`
 3. 用键盘 `←` / `→` 翻页，页面上的演示可以随意交互。
 
 
 ### 说明
 
-- 所有示例均为纯 HTML / CSS / JavaScript 实现（部分使用 SVG 与 Canvas）；`18-Interactive-Web-Animations.html` 的预览通过 CDN 引入 Three.js / p5.js / D3.js，无需构建，但首次加载需要联网。
+- 所有示例均为纯 HTML / CSS / JavaScript 实现（部分使用 SVG 与 Canvas）；`18-Interactive-Web-Animations.html` 的预览通过 CDN 引入 Three.js / p5.js / D3.js，无需构建，但首次加载需要联网；`color_atlas_12_palettes_portrait.html` 的视觉参考图片链接自外部图源，同样需要联网。
 - 文中对动效「适合 / 不适合」用在哪里给出了建议，实际项目请结合无障碍（可访问性）与性能一并考虑。
 
 ### 交流与反馈
@@ -112,7 +137,8 @@ A collection of notes, demos, and tools I put together while learning AI knowled
 3ai-knowledge-base/
 └── enhance-aesthetic-appreciation/   # Content that levels up your vibe-coding taste
     ├── 18-Interactive-Web-Animations.html               # 18 web animations · Three.js / p5.js / D3.js deck
-    └── 20-types-of-webpage-animations.html              # 20 web motion effects · interactive deck
+    ├── 20-types-of-webpage-animations.html              # 20 web motion effects · interactive deck
+    └── color_atlas_12_palettes_portrait.html            # 12 web color palettes · Color Atlas portrait deck
 ```
 
 ### enhance-aesthetic-appreciation — level up your vibe-coding taste
@@ -169,6 +195,29 @@ Designed for a **16:9 landscape** screen; page with `←` / `→` (also `PageUp`
 
 > Note: the preview iframes load Three.js / p5.js / D3.js from a CDN, so the first open of each slide needs a network connection. The deck itself is still a single file with no build step.
 
+#### 12 Web Color Palettes · Color Atlas
+
+A **single-file**, portrait-orientation (**3:4**) interactive color reference, focused on the **color** side of leveling up your vibe-coding taste. Each slide is a complete palette and includes:
+
+- **Sample palette** — a 5-color combination with names and HEX values (a sample palette, not the official colors of the referenced site)
+- **Visual reference** — a real website/design screenshot with a link to the source, handy for study and imitation
+- **Recommended use & color ratio** — suitable industries/product types, plus how much to use the base, secondary and accent colors and how
+
+Designed for a **3:4 portrait** screen; page with `←` / `→` (also `PageUp` / `PageDown` / `Space`), or swipe left/right on mobile. Respects `prefers-reduced-motion`.
+
+**The 12 palettes (one color family per slide):**
+
+| # | Palette | Family | # | Palette | Family |
+|---|---------|--------|---|---------|--------|
+| 1 | Warm Neutral | Minimal & neutral | 7 | Film Era | Retro & nostalgic |
+| 2 | Midnight Quantum | Tech & future | 8 | Bauhaus Primaries | Editorial & artistic |
+| 3 | Forest Tundra | Nature & earth | 9 | Deep Sea Business | Business & pro |
+| 4 | Morning Macaron | Fresh & light | 10 | Violet Night | Dark & immersive |
+| 5 | Black & Gold | Premium & luxury | 11 | Teal-Gold Orient | Eastern & cultural |
+| 6 | Dopamine Burst | Vibrant & high-sat | 12 | Aurora Gradient | Gradient & color play |
+
+> Note: the “visual reference” images on each slide are linked from external sources and need a network connection. If an image fails to load, it degrades to a text note with a link to the original work.
+
 ### How to use
 
 1. Clone the repo or download it:
@@ -180,13 +229,14 @@ Designed for a **16:9 landscape** screen; page with `←` / `→` (also `PageUp`
 2. **Double-click** one of the HTML files to open it in any modern browser. No installation or server required:
    - `enhance-aesthetic-appreciation/20-types-of-webpage-animations.html`
    - `enhance-aesthetic-appreciation/18-Interactive-Web-Animations.html`
+   - `enhance-aesthetic-appreciation/color_atlas_12_palettes_portrait.html`
 3. Use `←` / `→` to page through, and interact with the demos freely.
 
 > Tip: for a local preview server, avoid the ports `3001` / `5173` already in use on some machines — e.g. `python -m http.server 8080`.
 
 ### Notes
 
-- All examples are plain HTML / CSS / JavaScript (with some SVG and Canvas). The previews in `18-Interactive-Web-Animations.html` pull Three.js / p5.js / D3.js from a CDN — no build step, but the first load needs a network connection.
+- All examples are plain HTML / CSS / JavaScript (with some SVG and Canvas). The previews in `18-Interactive-Web-Animations.html` pull Three.js / p5.js / D3.js from a CDN — no build step, but the first load needs a network connection. The visual-reference images in `color_atlas_12_palettes_portrait.html` are linked from external sources and likewise need a network connection.
 - Each effect includes suggestions on where it fits — and where it doesn't. Always weigh accessibility and performance in production.
 
 ### Feedback

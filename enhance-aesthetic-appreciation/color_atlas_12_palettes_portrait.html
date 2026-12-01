@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10121b">
+<title>Color Atlas｜12 组网页配色方案</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Inter,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;background:#0d0f16;color:#f4f5fb;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.deck-shell{width:min(94vw,calc(91vh * .75),900px);display:flex;flex-direction:column;gap:12px}
+.deck-top{display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:#9da3b5;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.deck-top strong{color:#f4f5fb;font-size:13px;letter-spacing:.16em}
+.deck-top .hint{letter-spacing:.03em;text-transform:none}
+.stage{width:100%;aspect-ratio:3/4;position:relative;border-radius:22px;overflow:hidden;box-shadow:0 28px 90px #0008;background:#171923;container-type:inline-size}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;gap:1.45cqw;padding:4.1cqw 5.2cqw 3.4cqw;background:var(--bg);color:var(--ink);opacity:0;visibility:hidden;transform:translateX(3%);transition:opacity .32s ease,transform .42s cubic-bezier(.2,.7,.2,1),visibility .32s;overflow:hidden}
+.slide.active{opacity:1;visibility:visible;transform:translateX(0);z-index:2}
+.slide.exit-left{transform:translateX(-3%)}
+.topline{display:flex;justify-content:space-between;align-items:center;font-size:clamp(10px,1.45cqw,14px);letter-spacing:.16em;font-weight:800;color:var(--muted);line-height:1.1;flex-shrink:0}
+.topline i{font-style:normal;color:var(--accent);padding:0 .3em}
+.heading{flex-shrink:0}
+.category{font-size:clamp(12px,2.25cqw,20px);letter-spacing:.04em;font-weight:800;color:var(--accent);margin-bottom:.3cqw}
+.title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+h1{font-size:clamp(38px,7.15cqw,64px);letter-spacing:-.055em;line-height:1.03;margin:0;font-weight:850}
+.big-number{font-size:clamp(22px,4.2cqw,38px);line-height:1;font-weight:800;color:var(--accent);opacity:.75;letter-spacing:-.06em}
+.subtitle{font-size:clamp(14px,2.35cqw,21px);line-height:1.5;max-width:90%;color:var(--muted);margin:1.05cqw 0 0;font-weight:520}
+.visual-card{flex:1;min-height:28cqw;max-height:47cqw;position:relative;overflow:hidden;border-radius:2.3cqw;background:linear-gradient(135deg,var(--surface),var(--bg));border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 1.5cqw 4cqw #0002}
+.visual-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 34%}
+.visual-card.image-failed{background:radial-gradient(circle at 70% 35%,color-mix(in srgb,var(--accent) 65%,transparent),transparent 34%),linear-gradient(135deg,var(--surface),var(--bg))}
+.visual-card.image-failed:before,.visual-card.image-failed:after{content:"";position:absolute;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:1.5cqw}
+.visual-card.image-failed:before{width:48%;height:62%;left:7%;top:15%;background:color-mix(in srgb,var(--bg) 55%,transparent);box-shadow:3cqw 2cqw 0 color-mix(in srgb,var(--accent) 32%,transparent)}
+.visual-card.image-failed:after{width:20%;height:25%;right:9%;bottom:16%;background:var(--accent);opacity:.7}
+.visual-overlay{position:absolute;left:0;right:0;bottom:0;padding:8cqw 3.2cqw 2.4cqw;background:linear-gradient(transparent,#000b 72%);color:#fff;display:flex;flex-direction:column;gap:.55cqw;align-items:flex-start}
+.visual-label{font-size:clamp(9px,1.35cqw,13px);letter-spacing:.15em;font-weight:800;color:#ffffffb8}
+.visual-overlay b{font-size:clamp(13px,2.35cqw,21px);line-height:1.2;max-width:82%;text-shadow:0 2px 10px #0008}
+.visual-overlay a{font-size:clamp(11px,1.6cqw,15px);text-decoration:none;color:#fff;border-bottom:1px solid #ffffff99;padding-bottom:1px}
+.failed-fallback{display:none;position:absolute;left:4%;top:8%;max-width:60%;color:var(--ink)}
+.image-failed .failed-fallback{display:flex;flex-direction:column;gap:1cqw}
+.failed-fallback span{font-size:1.5cqw;letter-spacing:.18em;font-weight:800;color:var(--accent)}
+.failed-fallback strong{font-size:4cqw;line-height:1.1}
+.failed-fallback small{font-size:1.7cqw;color:var(--muted)}
+.palette-heading{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.palette-heading strong{font-size:clamp(15px,2.8cqw,25px);font-weight:850;letter-spacing:-.02em}
+.palette-heading span{font-size:clamp(9px,1.5cqw,14px);letter-spacing:.08em;color:var(--muted);font-weight:700}
+.palette-heading em{font-style:normal;color:var(--accent)}
+.palette-strip{width:100%;height:12.45cqw;display:block;border-radius:1.6cqw;overflow:hidden;flex-shrink:0}
+.color-labels{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1cqw;flex-shrink:0;margin-top:-.45cqw}
+.color-item{display:flex;flex-direction:column;gap:.18cqw;min-width:0}
+.color-item b{font-size:clamp(10px,1.62cqw,15px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.color-item span{font-size:clamp(10px,1.55cqw,14px);font-weight:700;color:var(--muted);letter-spacing:.02em}
+.usage-card{display:grid;grid-template-columns:1fr 1.15fr;gap:1.2cqw 2.2cqw;background:color-mix(in srgb,var(--surface) 78%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);border-radius:1.8cqw;padding:2.1cqw 2.35cqw;flex-shrink:0}
+.usage-main,.usage-side{display:flex;flex-direction:column;gap:.45cqw;min-width:0}
+.usage-card span{font-size:clamp(10px,1.45cqw,13px);letter-spacing:.08em;color:var(--muted);font-weight:800}
+.usage-card strong{font-size:clamp(12px,1.72cqw,16px);line-height:1.35;font-weight:800}
+.usage-card p{grid-column:1/-1;margin:0;padding-top:.9cqw;border-top:1px solid color-mix(in srgb,var(--ink) 12%,transparent);font-size:clamp(11px,1.65cqw,15px);line-height:1.5;color:var(--muted);font-weight:550}
+.bottomline{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:clamp(9px,1.35cqw,12px);line-height:1.2;flex-shrink:0}
+.bottomline b{color:var(--accent);font-size:clamp(10px,1.5cqw,14px);white-space:nowrap}
+.controls{display:flex;align-items:center;gap:12px}
+.nav-btn,.full-btn{border:1px solid #333849;background:#1a1e2b;color:#f5f6fb;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:750;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.nav-btn:hover,.full-btn:hover{background:#282e40;border-color:#5a6381;transform:translateY(-1px)}
+.nav-btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.progress-wrap{height:4px;background:#292d3a;flex:1;border-radius:9px;overflow:hidden}
+.progress{height:100%;width:8.333%;background:#9d91ff;transition:width .3s ease}
+.page-count{font-size:12px;color:#aeb4c5;min-width:48px;text-align:center;font-variant-numeric:tabular-nums}
+.key-hint{font-size:11px;color:#737b91;margin-left:auto}
+@media(max-width:620px){
+ body{padding:8px}.deck-shell{width:min(96vw,calc(94vh * .75));gap:8px}.deck-top{font-size:10px}.deck-top .hint{display:none}
+ .nav-btn,.full-btn{padding:9px 11px;font-size:12px}.key-hint{display:none}
+ .stage{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){.slide,.progress,.nav-btn,.full-btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="deck-shell">
+  <div class="deck-top"><strong>COLOR ATLAS / 12 PALETTES</strong><span class="hint">网页配色视觉参考 · Vibe Coding</span></div>
+  <main class="stage" id="stage">
+    
+    <section class="slide" aria-label="01 暖调中性" style="--bg:#F5F1E9;--ink:#292A28;--muted:#77766F;--surface:#E8E2D8;--accent:#7C8174;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>01 / 12</span></div>
+      <div class="heading">
+        <div class="category">极简与中性色系</div>
+        <div class="title-row"><h1>暖调中性</h1><span class="big-number">01</span></div>
+        <p class="subtitle">把颜色退到背景，让材质、排版与留白成为主角。安静、耐看，也最不容易过时。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.prod.website-files.com/60b119df7fa21256975e10aa/61606271cb439d6053e60711_Trashure_Studio_Project_Hija_Studio_9%20copy.jpg" alt="以暖白、米灰和浅木色呈现的极简家具品牌网页参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Hija Studio · Billie Rose / Furniture Website</b>
+          <a href="https://www.trashure.studio/subscriptions" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>暖调中性 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F5F1E9%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%9A%96%E7%BA%B8%E7%99%BD%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F5F1E9%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23D8D3CA%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E9%9B%BE%E9%9D%A2%E7%81%B0%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23D8D3CA%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23A99D8E%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%81%B0%E8%A4%90%E8%89%B2%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23A99D8E%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%237C8174%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%BC%A0%E5%B0%BE%E8%8D%89%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%237C8174%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23292A28%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%9F%B3%E5%A2%A8%E9%BB%91%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23292A28%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>暖纸白</b><span>#F5F1E9</span></div><div class="color-item"><b>雾面灰</b><span>#D8D3CA</span></div><div class="color-item"><b>灰褐色</b><span>#A99D8E</span></div><div class="color-item"><b>鼠尾草</b><span>#7C8174</span></div><div class="color-item"><b>石墨黑</b><span>#292A28</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>品牌官网 / 建筑与室内 / 作品集 / 高端电商</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>70% 暖白与浅灰褐 · 20% 深色文字 · 10% 植物或金属点缀</strong></div>
+        <p>大面积用暖白，避免纯白的冷硬；用灰褐分隔层级，强调色只留给链接、按钮或少量图标。</p>
+      </div>
+      <div class="bottomline"><b>01 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="02 午夜量子" style="--bg:#090B18;--ink:#EEF2FF;--muted:#A9B1C8;--surface:#171C35;--accent:#28D7E5;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>02 / 12</span></div>
+      <div class="heading">
+        <div class="category">科技与未来感</div>
+        <div class="title-row"><h1>午夜量子</h1><span class="big-number">02</span></div>
+        <p class="subtitle">深色底盘承托电光青、蓝紫与冷白，形成清晰的科技感和数字未来感。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.blink.new/screenshots/neonai-cyberpunk-site-6519th6l.sites.blink.new-1772831733584.webp" alt="黑色背景配青蓝高亮文字的未来科技网站参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>NeonAI · Cyberpunk AI Interface</b>
+          <a href="https://blink.new/p/neonai-cyberpunk-site-6519th6l" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>午夜量子 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23090B18%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E5%8D%88%E5%A4%9C%E5%BA%95%E8%89%B2%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23090B18%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23171C35%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E9%9D%9B%E8%A1%A8%E9%9D%A2%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23171C35%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%235B5BFF%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%87%8F%E5%AD%90%E8%93%9D%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%235B5BFF%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2328D7E5%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E7%94%B5%E5%85%89%E9%9D%92%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%2328D7E5%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23EEF2FF%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%86%B7%E9%9B%BE%E7%99%BD%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23EEF2FF%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>午夜底色</b><span>#090B18</span></div><div class="color-item"><b>深靛表面</b><span>#171C35</span></div><div class="color-item"><b>量子蓝</b><span>#5B5BFF</span></div><div class="color-item"><b>电光青</b><span>#28D7E5</span></div><div class="color-item"><b>冷雾白</b><span>#EEF2FF</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>AI 产品 / SaaS / 开发者工具 / 数据平台</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>65% 深夜色 · 25% 蓝紫主色 · 10% 电光青高亮</strong></div>
+        <p>深色负责承载信息，蓝紫负责品牌识别，青色只点亮关键数据、按钮和状态；发光效果要少而准。</p>
+      </div>
+      <div class="bottomline"><b>02 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="03 森林苔原" style="--bg:#F1E8D8;--ink:#203D30;--muted:#687568;--surface:#E4D9C6;--accent:#B66B4E;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>03 / 12</span></div>
+      <div class="heading">
+        <div class="category">自然与大地色系</div>
+        <div class="title-row"><h1>森林苔原</h1><span class="big-number">03</span></div>
+        <p class="subtitle">森林绿、苔藓灰、陶土棕与燕麦纸色，像木材、植物和手作陶器一样温润。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://images.squarespace-cdn.com/content/v1/616968926c40e6622e09da4a/b9d8b7a4-d17e-452a-9b87-8116edc3c288/web-madeline-giles-homepage-full-website-branding-design-by-freya-rose-tanner.jpg?format=1500w" alt="以森林摄影、苔藓绿和暖米色组成的自然主题网页参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Madeline Giles · Website Design by Freya Rose Tanner</b>
+          <a href="https://www.freyarosetanner.com/design-portfolio/madeline-giles" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>森林苔原 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F1E8D8%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E7%87%95%E9%BA%A6%E7%BA%B8%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F1E8D8%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23203D30%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%A3%AE%E6%9E%97%E7%BB%BF%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23203D30%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2371866D%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E8%8B%94%E8%97%93%E7%BB%BF%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%2371866D%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23B66B4E%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%99%B6%E5%9C%9F%E6%A3%95%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23B66B4E%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23C7B58B%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%B9%B2%E8%8D%89%E9%87%91%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23C7B58B%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>燕麦纸</b><span>#F1E8D8</span></div><div class="color-item"><b>森林绿</b><span>#203D30</span></div><div class="color-item"><b>苔藓绿</b><span>#71866D</span></div><div class="color-item"><b>陶土棕</b><span>#B66B4E</span></div><div class="color-item"><b>干草金</b><span>#C7B58B</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>自然品牌 / 环保产品 / 身心健康 / 咖啡与生活方式</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>55% 燕麦浅底 · 30% 森林与苔藓绿 · 15% 陶土暖色</strong></div>
+        <p>绿色不必全用高饱和；深绿做锚点，灰绿做大面积辅助，陶土色用来增加温度和视觉记忆。</p>
+      </div>
+      <div class="bottomline"><b>03 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="04 晨雾马卡龙" style="--bg:#FFF8F2;--ink:#343044;--muted:#746D7E;--surface:#F4EDE9;--accent:#9A79C6;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>04 / 12</span></div>
+      <div class="heading">
+        <div class="category">清新与轻盈色系</div>
+        <div class="title-row"><h1>晨雾马卡龙</h1><span class="big-number">04</span></div>
+        <p class="subtitle">低饱和薰衣草、薄荷、蜜桃和天空蓝，让画面轻盈亲切，同时保留足够的阅读对比。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.dribbble.com/userupload/13002514/file/original-d1aff29af0ff6073e43fec906baa041d.png?crop=0x0-1365x1024&amp;resize=1365x2305" alt="薰衣草紫、奶油底色和柔和绿色组成的陶艺品牌网页参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Bumi &amp; Ashe · Pottery Workshop Landing Page</b>
+          <a href="https://dribbble.com/shots/23625559-Bumi-Ashe-Web-Design-Landing-Page" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>晨雾马卡龙 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23FFF8F2%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%A5%B6%E6%B2%B9%E7%99%BD%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23FFF8F2%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23D8C7F2%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E8%96%B0%E8%A1%A3%E8%8D%89%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23D8C7F2%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23B9E3D2%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E8%96%84%E8%8D%B7%E7%BB%BF%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23B9E3D2%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F3B7A7%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E8%9C%9C%E6%A1%83%E7%B2%89%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F3B7A7%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23343044%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E6%A2%85%E5%A2%A8%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23343044%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>奶油白</b><span>#FFF8F2</span></div><div class="color-item"><b>薰衣草</b><span>#D8C7F2</span></div><div class="color-item"><b>薄荷绿</b><span>#B9E3D2</span></div><div class="color-item"><b>蜜桃粉</b><span>#F3B7A7</span></div><div class="color-item"><b>深梅墨</b><span>#343044</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>教育产品 / 创作者工具 / 文具品牌 / 生活方式</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>65% 奶油白 · 25% 粉彩色块 · 10% 深墨色与珊瑚强调</strong></div>
+        <p>粉彩负责氛围，不要把正文放在浅色块上；文字、按钮和关键数字使用深墨色，避免整页变得发虚。</p>
+      </div>
+      <div class="bottomline"><b>04 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="05 黑金典藏" style="--bg:#101114;--ink:#F6F0E6;--muted:#B8B0A1;--surface:#202024;--accent:#B99A5B;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>05 / 12</span></div>
+      <div class="heading">
+        <div class="category">高级与奢华色系</div>
+        <div class="title-row"><h1>黑金典藏</h1><span class="big-number">05</span></div>
+        <p class="subtitle">以黑色建立秩序，用香槟金和象牙白做少量精致点缀，强调稀缺感与品质感。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.dribbble.com/userupload/14117989/file/original-e7ca0e68d75f9b26cf306333a0939459.png?resize=752x" alt="黑色背景配金色酒瓶和奢华摄影的品牌网页参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Louis XIII · Cognac House Landing Page Concept</b>
+          <a href="https://dribbble.com/shots/24013155-Louis-XIII-French-Wine-Cognac-House-Landing-Page-Website" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>黑金典藏 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23101114%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%9B%9C%E7%9F%B3%E9%BB%91%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23101114%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23B99A5B%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%A6%99%E6%A7%9F%E9%87%91%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23B99A5B%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23E6D5B3%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%B5%85%E9%A6%99%E6%A7%9F%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23E6D5B3%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%236F5544%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E5%8F%AF%E5%8F%AF%E6%A3%95%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%236F5544%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F6F0E6%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E8%B1%A1%E7%89%99%E7%99%BD%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F6F0E6%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>曜石黑</b><span>#101114</span></div><div class="color-item"><b>香槟金</b><span>#B99A5B</span></div><div class="color-item"><b>浅香槟</b><span>#E6D5B3</span></div><div class="color-item"><b>可可棕</b><span>#6F5544</span></div><div class="color-item"><b>象牙白</b><span>#F6F0E6</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>珠宝腕表 / 高端酒店 / 香氛美妆 / 精品酒类</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>70% 黑与深褐 · 20% 象牙白 · 10% 香槟金高光</strong></div>
+        <p>金色更适合细线、徽章、数字和微小装饰，不要把所有按钮都做成金色；留白和摄影质感更重要。</p>
+      </div>
+      <div class="bottomline"><b>05 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="06 多巴胺爆发" style="--bg:#17132A;--ink:#FFF9F2;--muted:#C7BCD8;--surface:#28203D;--accent:#FF3F9B;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>06 / 12</span></div>
+      <div class="heading">
+        <div class="category">活力与高饱和色系</div>
+        <div class="title-row"><h1>多巴胺爆发</h1><span class="big-number">06</span></div>
+        <p class="subtitle">荧光粉、柠檬黄、电光青和紫色形成高能撞色，第一眼就抓住注意力。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.lapa.ninja/assets/images/1x/crazycreative-thumb.webp" alt="高饱和粉色、蓝色和黄色组成的创意机构网页视觉参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Guts Agency · High-energy Landing Page Reference</b>
+          <a href="https://www.lapa.ninja/post/guts/" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>多巴胺爆发 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2317132A%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E5%A2%A8%E7%B4%AB%E5%BA%95%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%2317132A%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23FF3F9B%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E8%8D%A7%E5%85%89%E7%B2%89%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23FF3F9B%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23FFE44D%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%9F%A0%E6%AA%AC%E9%BB%84%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23FFE44D%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2343D9F2%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E7%94%B5%E5%85%89%E9%9D%92%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%2343D9F2%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%237656FF%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E4%BA%AE%E7%B4%AB%E8%89%B2%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%237656FF%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>墨紫底</b><span>#17132A</span></div><div class="color-item"><b>荧光粉</b><span>#FF3F9B</span></div><div class="color-item"><b>柠檬黄</b><span>#FFE44D</span></div><div class="color-item"><b>电光青</b><span>#43D9F2</span></div><div class="color-item"><b>亮紫色</b><span>#7656FF</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>创意工作室 / 潮流品牌 / 游戏活动 / 年轻化营销页面</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>60% 中性色或深底 · 30% 高饱和主色 · 10% 对比色冲击</strong></div>
+        <p>高饱和色不要平均分配；选一个主角色，其他颜色做局部块面、插画或 CTA，避免整页互相抢戏。</p>
+      </div>
+      <div class="bottomline"><b>06 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="07 胶片年代" style="--bg:#F4E7D0;--ink:#35251C;--muted:#796653;--surface:#E9D8BC;--accent:#C4572A;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>07 / 12</span></div>
+      <div class="heading">
+        <div class="category">复古与怀旧色系</div>
+        <div class="title-row"><h1>胶片年代</h1><span class="big-number">07</span></div>
+        <p class="subtitle">暖纸色叠加焦橙、芥末黄、橄榄绿与深棕，营造旧照片和复古印刷的温度。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.dribbble.com/userupload/45499022/file/7ec35dfecb2110eaf100d7b819f91670.jpg?resize=752x&amp;vertical=center" alt="奶油纸色、复古棕和灰绿色组成的老式相机电商网页参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>CamCase · Vintage Camera Shop Landing Page</b>
+          <a href="https://dribbble.com/shots/26708576-CamCase-Vintage-Camera-Shop-Landing-Page-UI-Design" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>胶片年代 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F4E7D0%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%97%A7%E7%BA%B8%E7%99%BD%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F4E7D0%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23C4572A%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%84%A6%E6%A9%99%E8%89%B2%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23C4572A%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23E8A33D%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E8%8A%A5%E6%9C%AB%E9%BB%84%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23E8A33D%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%234B725F%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%A9%84%E6%A6%84%E7%BB%BF%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%234B725F%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2335251C%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E5%8F%AF%E5%8F%AF%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%2335251C%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>旧纸白</b><span>#F4E7D0</span></div><div class="color-item"><b>焦橙色</b><span>#C4572A</span></div><div class="color-item"><b>芥末黄</b><span>#E8A33D</span></div><div class="color-item"><b>橄榄绿</b><span>#4B725F</span></div><div class="color-item"><b>深可可</b><span>#35251C</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>咖啡烘焙 / 复古服饰 / 摄影工作室 / 家居与手作</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>55% 纸张与奶油色 · 30% 暖橙和芥末黄 · 15% 橄榄绿与深棕</strong></div>
+        <p>用颗粒、旧纸纹理和复古字体补足气质；配色本身保持克制，避免把复古做成廉价做旧滤镜。</p>
+      </div>
+      <div class="bottomline"><b>07 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="08 包豪斯原色" style="--bg:#F7F2E7;--ink:#1D1D1D;--muted:#6A675E;--surface:#EEE8DA;--accent:#E33B32;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>08 / 12</span></div>
+      <div class="heading">
+        <div class="category">编辑与艺术色系</div>
+        <div class="title-row"><h1>包豪斯原色</h1><span class="big-number">08</span></div>
+        <p class="subtitle">纸白、正红、钴蓝、明黄与黑色组成强秩序的几何系统，理性中带着鲜明张力。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://cdn.shopify.com/s/files/1/0901/3644/5268/files/shopify-main_20c71707-1764-41f6-a0db-70a0d32caa41.jpg?v=1778797268" alt="包豪斯海报，以正红、钴蓝、明黄、黑和暖白构成几何构图" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Bauhaus Ausstellung 1923 · Poster / Graphic Art</b>
+          <a href="https://www.careofposters.se/posters/bauhaus-ausstellung-1923-poster-art-print" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>包豪斯原色 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F7F2E7%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%B1%95%E8%A7%88%E7%BA%B8%E7%99%BD%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F7F2E7%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23E33B32%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E5%8C%85%E8%B1%AA%E6%96%AF%E7%BA%A2%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23E33B32%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%231559A6%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%92%B4%E8%93%9D%E8%89%B2%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%231559A6%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F3C736%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%87%A0%E4%BD%95%E9%BB%84%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F3C736%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%231D1D1D%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%BA%AF%E5%A2%A8%E9%BB%91%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%231D1D1D%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>展览纸白</b><span>#F7F2E7</span></div><div class="color-item"><b>包豪斯红</b><span>#E33B32</span></div><div class="color-item"><b>钴蓝色</b><span>#1559A6</span></div><div class="color-item"><b>几何黄</b><span>#F3C736</span></div><div class="color-item"><b>纯墨黑</b><span>#1D1D1D</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>设计机构 / 文化活动 / 编辑作品集 / 艺术与展览页面</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>50% 暖纸白与黑 · 40% 三原色块面 · 10% 版式留白</strong></div>
+        <p>用网格、几何形状和大字号标题组织色块；让颜色服务于信息结构，而不是把每个区域都填满。</p>
+      </div>
+      <div class="bottomline"><b>08 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="09 深海商务" style="--bg:#0E2A43;--ink:#FFFFFF;--muted:#C8D9E5;--surface:#183B58;--accent:#7BC3CB;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>09 / 12</span></div>
+      <div class="heading">
+        <div class="category">商务与专业色系</div>
+        <div class="title-row"><h1>深海商务</h1><span class="big-number">09</span></div>
+        <p class="subtitle">海军蓝传递可靠与专业，青蓝作为数据和交互强调色，浅蓝白负责信息承载。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://tensorblue.com/images/projects/captures/spendcrust-desktop.png" alt="深蓝金融 SaaS 官网和浅色数据后台界面参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>SpendCrust · Corporate Finance SaaS Website</b>
+          <a href="https://tensorblue.com/projects/spendcrust" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>深海商务 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%230E2A43%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E6%B5%B7%E5%86%9B%E8%93%9D%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%230E2A43%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%232F6B9A%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E5%95%86%E5%8A%A1%E8%93%9D%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%232F6B9A%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%237BC3CB%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%B8%85%E9%80%8F%E9%9D%92%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%237BC3CB%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23EAF3F8%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%B5%85%E5%86%B0%E8%93%9D%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23EAF3F8%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23FFFFFF%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E7%BA%AF%E7%99%BD%E8%89%B2%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23FFFFFF%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>深海军蓝</b><span>#0E2A43</span></div><div class="color-item"><b>商务蓝</b><span>#2F6B9A</span></div><div class="color-item"><b>清透青</b><span>#7BC3CB</span></div><div class="color-item"><b>浅冰蓝</b><span>#EAF3F8</span></div><div class="color-item"><b>纯白色</b><span>#FFFFFF</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>金融服务 / 企业 SaaS / B2B 平台 / 管理后台</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>60% 深蓝与白 · 30% 浅蓝灰表面 · 10% 青蓝和状态色</strong></div>
+        <p>深蓝适合品牌与导航，浅色表面更适合长时间阅读；状态色要单独管理，不要让主色承担所有状态。</p>
+      </div>
+      <div class="bottomline"><b>09 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="10 紫夜沉浸" style="--bg:#090A0F;--ink:#F5F3FF;--muted:#A8A6B8;--surface:#1B1D27;--accent:#6543EF;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>10 / 12</span></div>
+      <div class="heading">
+        <div class="category">暗黑与沉浸式色系</div>
+        <div class="title-row"><h1>紫夜沉浸</h1><span class="big-number">10</span></div>
+        <p class="subtitle">近黑与炭灰形成空间深度，再用紫蓝光源制造神秘感、舞台感和沉浸感。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400/eb4c59205827223.66c24459332c0.png" alt="深黑底色上使用紫色光影与灰阶界面的沉浸式网站设计" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>VERTEX · IT Studio Website UI/UX</b>
+          <a href="https://www.behance.net/gallery/205827223/VERTEX-Website-for-the-IT-studio" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>紫夜沉浸 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23090A0F%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%9B%9C%E7%9F%B3%E6%9A%97%E5%BA%95%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23090A0F%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%231B1D27%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%82%AD%E7%81%B0%E8%A1%A8%E9%9D%A2%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%231B1D27%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%236543EF%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E7%94%B5%E5%85%89%E7%B4%AB%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%236543EF%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%233671F7%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E7%A9%BA%E8%93%9D%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%233671F7%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23B8B7C8%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E9%9B%BE%E9%93%B6%E7%81%B0%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23B8B7C8%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>曜石暗底</b><span>#090A0F</span></div><div class="color-item"><b>炭灰表面</b><span>#1B1D27</span></div><div class="color-item"><b>电光紫</b><span>#6543EF</span></div><div class="color-item"><b>深空蓝</b><span>#3671F7</span></div><div class="color-item"><b>雾银灰</b><span>#B8B7C8</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>数字艺术 / 游戏与音乐 / 3D 展示 / 创意机构官网</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>75% 黑与炭灰 · 20% 紫蓝光色 · 5% 高亮冷白</strong></div>
+        <p>让光色成为视觉焦点，其他部分保持低对比；大量信息仍应使用足够清楚的文字色和层次，不要整屏发光。</p>
+      </div>
+      <div class="bottomline"><b>10 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="11 青金东方" style="--bg:#F0E7D3;--ink:#222720;--muted:#6B6A5D;--surface:#E8DDC7;--accent:#B54436;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>11 / 12</span></div>
+      <div class="heading">
+        <div class="category">东方与文化色系</div>
+        <div class="title-row"><h1>青金东方</h1><span class="big-number">11</span></div>
+        <p class="subtitle">墨色、玉绿、朱红与古金借用东方纸墨、玉器和漆器意象，克制又有文化识别。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://img.zcool.cn/community/031121c5e15aed9a80120a895db76b6.jpg" alt="以传统纹样、朱红印章、青蓝和金色构成的东方文化网页设计" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>山海经网页设计 · ZCOOL</b>
+          <a href="https://www.zcool.com.cn/work/ZNDE4MDI0MTI%3D.html" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>青金东方 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23F0E7D3%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%AE%A3%E7%BA%B8%E7%B1%B3%E7%99%BD%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23F0E7D3%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23222720%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%9D%BE%E7%83%9F%E5%A2%A8%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23222720%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%234D7564%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E9%9D%92%E7%8E%89%E7%BB%BF%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%234D7564%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23B54436%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E4%B8%9C%E6%96%B9%E6%9C%B1%E7%BA%A2%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23B54436%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23C7A76A%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%8F%A4%E9%93%9C%E9%87%91%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23C7A76A%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>宣纸米白</b><span>#F0E7D3</span></div><div class="color-item"><b>松烟墨</b><span>#222720</span></div><div class="color-item"><b>青玉绿</b><span>#4D7564</span></div><div class="color-item"><b>东方朱红</b><span>#B54436</span></div><div class="color-item"><b>古铜金</b><span>#C7A76A</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>茶与香 / 文化旅游 / 非遗手作 / 新中式品牌与展览</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>55% 宣纸与墨色 · 30% 玉绿 · 15% 朱红与古金点睛</strong></div>
+        <p>适合搭配书法感标题、细线边框和留白；朱红做印章式强调，古金做纹样或细节，不要铺满整屏。</p>
+      </div>
+      <div class="bottomline"><b>11 / 12</b></div>
+    </section>
+    
+
+    <section class="slide" aria-label="12 极光渐变" style="--bg:#151137;--ink:#F4F0FF;--muted:#C4BCE5;--surface:#211A4B;--accent:#39C8C5;">
+      <div class="topline"><span>COLOR ATLAS <i>·</i> VIBE CODING</span><span>12 / 12</span></div>
+      <div class="heading">
+        <div class="category">渐变与色彩实验系</div>
+        <div class="title-row"><h1>极光渐变</h1><span class="big-number">12</span></div>
+        <p class="subtitle">蓝紫、洋红与青色在深色空间中流动，形成柔和光晕、空间感和数字艺术气息。</p>
+      </div>
+      <div class="visual-card">
+        <img src="https://img.magnific.com/free-vector/landing-page-northern-lights-template_23-2148340941.jpg?q=80&amp;semt=ais_hybrid&amp;w=740" alt="蓝紫、洋红与青色极光渐变的网页主视觉参考" referrerpolicy="no-referrer" onerror="this.style.display='none';this.parentElement.classList.add('image-failed');">
+        <div class="visual-overlay">
+          <span class="visual-label">视觉参考 / VISUAL REFERENCE</span>
+          <b>Northern Light · Aurora Landing Page Concept</b>
+          <a href="https://www.magnific.com/vectors/aurora-design-concept" target="_blank" rel="noopener">查看原作品 ↗</a>
+        </div>
+        <div class="failed-fallback"><span>VISUAL REFERENCE</span><strong>极光渐变 · 色彩应用示意</strong><small>图片源暂不可用，可点击下方来源链接查看原作品</small></div>
+      </div>
+      <div class="palette-heading"><strong>配色组合</strong><span>5-COLOR PALETTE <em>·</em> 示例色板，非案例官方取色</span></div>
+      <img class="palette-strip" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22900%22%20height%3D%22112%22%20viewBox%3D%220%200%20900%20112%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23151137%22/%3E%3Ctext%20x%3D%2290%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B7%B1%E5%A4%9C%E5%BA%95%E8%89%B2%3C/text%3E%3Ctext%20x%3D%2290%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23151137%3C/text%3E%3Crect%20x%3D%22180%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%236E52E8%22/%3E%3Ctext%20x%3D%22270%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%9E%81%E5%85%89%E7%B4%AB%3C/text%3E%3Ctext%20x%3D%22270%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%236E52E8%3C/text%3E%3Crect%20x%3D%22360%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23D84BB8%22/%3E%3Ctext%20x%3D%22450%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%23FFFFFF%22%3E%E6%B4%8B%E7%BA%A2%E5%85%89%3C/text%3E%3Ctext%20x%3D%22450%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%23FFFFFF%22%3E%23D84BB8%3C/text%3E%3Crect%20x%3D%22540%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%2339C8C5%22/%3E%3Ctext%20x%3D%22630%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E5%86%B0%E5%B7%9D%E9%9D%92%3C/text%3E%3Ctext%20x%3D%22630%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%2339C8C5%3C/text%3E%3Crect%20x%3D%22720%22%20y%3D%220%22%20width%3D%22180%22%20height%3D%22112%22%20fill%3D%22%23E8E4FF%22/%3E%3Ctext%20x%3D%22810%22%20y%3D%2239%22%20text-anchor%3D%22middle%22%20font-size%3D%2217%22%20font-weight%3D%22700%22%20letter-spacing%3D%221.2%22%20fill%3D%22%2320202A%22%3E%E6%98%9F%E9%9B%BE%E7%99%BD%3C/text%3E%3Ctext%20x%3D%22810%22%20y%3D%2274%22%20text-anchor%3D%22middle%22%20font-size%3D%2221%22%20font-family%3D%22Arial%2Csans-serif%22%20font-weight%3D%22700%22%20fill%3D%22%2320202A%22%3E%23E8E4FF%3C/text%3E%3C/svg%3E" alt="由五种颜色组成的配色色条，标注颜色名称和 HEX 值">
+      <div class="color-labels"><div class="color-item"><b>深夜底色</b><span>#151137</span></div><div class="color-item"><b>极光紫</b><span>#6E52E8</span></div><div class="color-item"><b>洋红光</b><span>#D84BB8</span></div><div class="color-item"><b>冰川青</b><span>#39C8C5</span></div><div class="color-item"><b>星雾白</b><span>#E8E4FF</span></div></div>
+      <div class="usage-card">
+        <div class="usage-main"><span>推荐场景</span><strong>AI 产品 / 创意作品集 / 活动主视觉 / 互动叙事网页</strong></div>
+        <div class="usage-side"><span>颜色比例建议</span><strong>60% 深夜底色 · 30% 蓝紫到洋红渐变 · 10% 青色高光</strong></div>
+        <p>渐变只承担主视觉和局部背景，不要让正文压在复杂色光上；文本区域需要单独留出稳定、低噪声的底色。</p>
+      </div>
+      <div class="bottomline"><b>12 / 12</b></div>
+    </section>
+    
+  </main>
+  <div class="controls">
+    <button class="nav-btn" id="prev" type="button" aria-label="上一页">← 上一页</button>
+    <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    <span class="page-count" id="pageCount">01 / 12</span>
+    <button class="nav-btn" id="next" type="button" aria-label="下一页">下一页 →</button>
+    <button class="full-btn" id="fullscreen" type="button">全屏</button>
+    <span class="key-hint">← → 翻页 · F 全屏</span>
+  </div>
+</div>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const progress = document.getElementById('progress');
+  const pageCount = document.getElementById('pageCount');
+  const stage = document.getElementById('stage');
+  const fullscreen = document.getElementById('fullscreen');
+  let index = 0;
+  function show(nextIndex){
+    const newIndex = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    if(newIndex === index && slides[index].classList.contains('active')) return;
+    slides[index].classList.remove('active');
+    slides[index].classList.toggle('exit-left', newIndex > index);
+    index = newIndex;
+    slides.forEach((s,i) => {
+      s.classList.toggle('active', i === index);
+      if(i !== index) s.classList.remove('exit-left');
+    });
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    progress.style.width = ((index + 1) / slides.length * 100) + '%';
+    pageCount.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    document.title = (slides[index].querySelector('h1')?.textContent || 'Color Atlas') + '｜Color Atlas';
+  }
+  prev.addEventListener('click',() => show(index - 1));
+  next.addEventListener('click',() => show(index + 1));
+  fullscreen.addEventListener('click',async() => {
+    try{
+      if(!document.fullscreenElement) await document.documentElement.requestFullscreen();
+      else await document.exitFullscreen();
+    }catch(e){ fullscreen.textContent = '浏览器不支持全屏'; }
+  });
+  document.addEventListener('fullscreenchange',() => {
+    fullscreen.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+  });
+  document.addEventListener('keydown',e => {
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1);}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1);}
+    if(e.key.toLowerCase()==='f'){e.preventDefault();fullscreen.click();}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  let touchX = null;
+  stage.addEventListener('touchstart',e => {touchX=e.changedTouches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',e => {
+    if(touchX===null)return;
+    const dx=e.changedTouches[0].clientX-touchX;
+    if(Math.abs(dx)>45)show(index+(dx<0?1:-1));
+    touchX=null;
+  },{passive:true});
+  show(0);
+})();
+</script>
+</body>
+</html>
